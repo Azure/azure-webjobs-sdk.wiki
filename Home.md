@@ -1,3 +1,5 @@
+# About
+
 The **Azure WebJobs SDK** is a framework that simplifies the task of writing background processing code that runs in **Azure WebJobs**. It includes a declarative binding and trigger system that works with Azure Storage Blobs, Queues and Tables as well as Service Bus. The binding system makes it incredibly easy to write code that reads or writes Azure Storage objects. The trigger system automatically invokes a function in your code whenever any new data is received in a queue or blob. The SDK also provides an integrated Dashboard experience in the Azure management portal, with rich monitoring and diagnostics information for your WebJob runs.
 
 # Getting Help
@@ -6,3 +8,7 @@ The **Azure WebJobs SDK** is a framework that simplifies the task of writing bac
 * [StackOverflow for the WebJobs SDK](http://stackoverflow.com/questions/tagged/azure-webjobssdk)
 * [StackOverflow for WebJobs](http://stackoverflow.com/questions/tagged/azure-webjobssdk)
 * [Azure Web Apps User Voice site](http://feedback.azure.com/forums/169385-websites)
+
+# Documentation
+
+* [Azure WebJobs resources](http://azure.microsoft.com/en-us/documentation/articles/websites-webjobs-resources/)
