@@ -12,6 +12,7 @@ The **Azure WebJobs SDK** is a framework that simplifies the task of writing bac
 # Documentation
 
 * [Azure WebJobs resources](http://azure.microsoft.com/en-us/documentation/articles/websites-webjobs-resources/)
+* [Azure WebJobs APIs](https://github.com/projectkudu/kudu/wiki/WebJobs-API)
 
 # Contributing
 
