@@ -1,3 +1,7 @@
+# Environment requirements
+
+* VS 2013 Update 4
+
 # Building + Running Tests
 
 * Pull and build the source in VS
