@@ -5,7 +5,7 @@
 
 # Building + Running Tests
 
-* Pull and build the source in VS
+* Pull and build the source in VS (WebJobs.sln)
 * Set up the test storage account environment variables
   * `AzureWebJobsStorage` - Set this to your test storage account
   * `AzureWebJobsDashboard` - Storage account that will be used for dashboard logging (can be same as above)
