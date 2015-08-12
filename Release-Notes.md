@@ -8,6 +8,9 @@ Below are the main features/bug fixes in the most recent releases.
 ## v1.1.0-alpha2
 
 * **Singleton**
+  * New **SingletonAttribute **job function attribute that supports function serialization (distributed locking)
+  * Singleton lock can be based on a custom scope, which can come from path binding (i.e. from trigger data)
+  * Support for Singleton listeners (i.e. a binding can declare it's listener Singleton)
 * **Logging/Tracing Extensibility**
   * Allow custom TraceWriters to be plugged into the host via JobHostConfiguration.Tracing
   * Allow the Console output TraceLevel to be customized via JobHostConfiguration.Tracing.ConsoleLevel
@@ -18,4 +21,4 @@ Below are the main features/bug fixes in the most recent releases.
   * A new **MessageProcessor** strategy pattern allows you to specify a processor per queue/topic
   * Support message processing **concurrency** by default (previously there was no concurrency)
   * Easy customization of **OnMessageOptions **via ServiceBusConfiguration.MessageOptions
-* Lowered the JobHostQueuesConfiguration.MaxPollingInterval to 100ms (from 2 seconds)
+* Lowered the JobHostQueuesConfiguration.**MaxPollingInterval** to 100ms (from 2 seconds)
