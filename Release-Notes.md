@@ -3,7 +3,7 @@ Below is a summary of the the main features/bug fixes in the most recent release
 ## v1.1.0-alpha2
 
 * **Singleton**
-  * New **SingletonAttribute** job function attribute that supports function serialization (distributed locking)
+  * New **SingletonAttribute** for job functions that supports function serialization (distributed locking)
   * Singleton lock can be based on a custom scope, which can come from path binding (i.e. from trigger data)
   * Support for Singleton listeners (i.e. a binding can declare it's listener Singleton)
 * **Logging/Tracing Extensibility**
