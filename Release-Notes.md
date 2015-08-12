@@ -3,19 +3,23 @@ Below is a summary of the the main features/bug fixes in the most recent release
 ## v1.1.0-alpha2
 
 * **Singleton**
-  * New **SingletonAttribute** for job functions that supports function serialization (distributed locking)
-  * Singleton lock can be based on a custom scope, which can come from path binding (i.e. from trigger data)
-  * Support for Singleton listeners (i.e. a binding can declare it's listener Singleton)
+  * New **SingletonAttribute** for job functions that allows you to declaratively specify that only a single instance of the function should be run at any given time (even across scaled out instances).
+  * Behind the scenes, this distributed locking is achieved by using Blob leases.
+  * Singleton locking can be based on a custom scopes, which can come from path binding (i.e. from trigger data)
+  * Support for Singleton listeners (i.e. a binding can declare it's listener Singleton). An example of this is [TimerTrigger](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Extensions/Timers/Listener/TimerListener.cs#L12). For a timer, you don't want it running the same schedule on multiple scaled out instances.
+  * [Sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Functions.cs#L83)
 * **Logging/Tracing Extensibility**
   * Allow custom **TraceWriters** to be plugged into the host via JobHostConfiguration.Tracing
   * Allow the Console output TraceLevel to be customized via JobHostConfiguration.Tracing.ConsoleLevel
   * Added a new **TraceWriter binding** (similar to TextWriter) that allows functions to bind to the TraceWriter
+  * [Sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Program.cs#L54)
 * **ServiceBus Messaging improvements**
   * Allow deep customization of Message processing via ServiceBusConfiguration.**MessagingProvider**
   * MessagingProvider supports customization of the ServiceBus MessagingFactory and NamespaceManager
   * A new **MessageProcessor** strategy pattern allows you to specify a processor per queue/topic
   * Support message processing **concurrency** by default (previously there was no concurrency)
   * Easy customization of **OnMessageOptions **via ServiceBusConfiguration.MessageOptions
+  * [Sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Program.cs#L70)
 * Lowered the JobHostQueuesConfiguration.**MaxPollingInterval** to 100ms (from 2 seconds)
 * Fixed bugs in Blob container scan logic
 * Misc. bug fixes
