@@ -11,7 +11,11 @@ Below are the main features/bug fixes in the most recent releases.
 * **Logging/Tracing Extensibility**
   * Allow custom TraceWriters to be plugged into the host via JobHostConfiguration.Tracing
   * Allow the Console output TraceLevel to be customized via JobHostConfiguration.Tracing.ConsoleLevel
+  * Added a new TraceWriter binding (similar to TextWriter) that allows functions to bind to the TraceWriter
 * **ServiceBus Messaging improvements**
-  * Allow deep customization of Message processing via ServiceBusConfiguration.MessagingProvider
-  * Support message processing concurrency by default (previously there was no concurrency)
-  * Easy customization of OnMessageOptions via ServiceBusConfiguration.MessageOptions
+  * Allow deep customization of Message processing via ServiceBusConfiguration.**MessagingProvider**
+  * MessagingProvider supports customization of the ServiceBus MessagingFactory and NamespaceManager
+  * A new **MessageProcessor** strategy pattern allows you to specify a processor per queue/topic
+  * Support message processing **concurrency** by default (previously there was no concurrency)
+  * Easy customization of **OnMessageOptions **via ServiceBusConfiguration.MessageOptions
+* Lowered the JobHostQueuesConfiguration.MaxPollingInterval to 100ms (from 2 seconds)
