@@ -35,5 +35,6 @@ Below is a summary of the the main features/bug fixes in the most recent release
 * Queue Processing improvements
   * Allow custom **QueueProcessors** to be defined per queue to customize message processing
   * Added JobHostQueuesConfiguration.**NewBatchThreshold** to allow for more control over concurrency
-* Allow **AccessRights** to be specified on ServiceBusTriggerAttribute/ServiceBusAttribute (for scenarios where you might not have Manage rights)
+  * [Sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Program.cs#L47)
+* Allow **AccessRights** to be specified on ServiceBusTriggerAttribute/ServiceBusAttribute (for scenarios where you might not have Manage rights). [Sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/ServiceBus/Functions.cs#L71)
 * Misc. bug fixes
