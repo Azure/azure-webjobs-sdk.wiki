@@ -19,6 +19,7 @@ Below is a summary of the the main features/bug fixes in the most recent release
 * Lowered the JobHostQueuesConfiguration.**MaxPollingInterval** to 100ms (from 2 seconds)
 * Fixed bugs in Blob container scan logic
 * Misc. bug fixes
+
 ## v1.1.0-alpha1 (See [Azure blog post](https://azure.microsoft.com/blog/2015/07/16/extensible-triggers-and-binders-with-azure-webjobs-sdk-1-1-0-alpha1/))
 
 * Open Sourced the WebJobs SDK
