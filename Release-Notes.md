@@ -1,18 +1,4 @@
-Below are the main features/bug fixes in the most recent releases.
-
-## v1.1.0-alpha1 (See [Azure blog post](https://azure.microsoft.com/blog/2015/07/16/extensible-triggers-and-binders-with-azure-webjobs-sdk-1-1-0-alpha1/))
-
-* Open Sourced the WebJobs SDK
-* **Extensibility Model for Triggers / Binders**
-  * Allows custom triggers/binders to be authored by 3rd parties (for examples see the [azure-webjobs-sdk-extensions repo](https://github.com/Azure/azure-webjobs-sdk-extensions))
-* New **TimerTrigger** binding for scheduled jobs
-* New **FileTrigger** binding for triggering based on file system events (includes File binding)
-* Support for custom Table binding extensions
-* Queue Processing improvements
-  * Allow custom **QueueProcessors** to be defined per queue to customize message processing
-  * Added JobHostQueuesConfiguration.**NewBatchThreshold** to allow for more control over concurrency
-* Allow **AccessRights** to be specified on ServiceBusTriggerAttribute/ServiceBusAttribute (for scenarios where you might not have Manage rights)
-* Misc. bug fixes
+Below is a summary of the the main features/bug fixes in the most recent releases.
 
 ## v1.1.0-alpha2
 
@@ -32,4 +18,17 @@ Below are the main features/bug fixes in the most recent releases.
   * Easy customization of **OnMessageOptions **via ServiceBusConfiguration.MessageOptions
 * Lowered the JobHostQueuesConfiguration.**MaxPollingInterval** to 100ms (from 2 seconds)
 * Fixed bugs in Blob container scan logic
+* Misc. bug fixes
+## v1.1.0-alpha1 (See [Azure blog post](https://azure.microsoft.com/blog/2015/07/16/extensible-triggers-and-binders-with-azure-webjobs-sdk-1-1-0-alpha1/))
+
+* Open Sourced the WebJobs SDK
+* **Extensibility Model for Triggers / Binders**
+  * Allows custom triggers/binders to be authored by 3rd parties (for examples see the [azure-webjobs-sdk-extensions repo](https://github.com/Azure/azure-webjobs-sdk-extensions))
+* New **TimerTrigger** binding for scheduled jobs
+* New **FileTrigger** binding for triggering based on file system events (includes File binding)
+* Support for custom Table binding extensions
+* Queue Processing improvements
+  * Allow custom **QueueProcessors** to be defined per queue to customize message processing
+  * Added JobHostQueuesConfiguration.**NewBatchThreshold** to allow for more control over concurrency
+* Allow **AccessRights** to be specified on ServiceBusTriggerAttribute/ServiceBusAttribute (for scenarios where you might not have Manage rights)
 * Misc. bug fixes
