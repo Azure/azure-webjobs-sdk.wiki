@@ -6,7 +6,7 @@ Below is a summary of the the main features/bug fixes in the most recent release
   * New **SingletonAttribute** for job functions that allows you to declaratively specify that only a single instance of the function should be run at any given time (even across scaled out instances).
   * Behind the scenes, this distributed locking is achieved by using Blob leases.
   * Singleton locking can be based on a custom scopes, which can come from path binding (i.e. from trigger data)
-  * Support for Singleton listeners (i.e. a binding can declare it's listener Singleton). An example of this is [TimerTrigger](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Extensions/Timers/Listener/TimerListener.cs#L12). For a timer, you don't want it running the same schedule on multiple scaled out instances.
+  * Support for Singleton listeners (i.e. a trigger binding can declare it's listener Singleton). An example of this is [TimerTrigger](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Extensions/Timers/Listener/TimerListener.cs#L12). For a timer, you don't want it running the same schedule on multiple scaled out instances.
   * [Sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Functions.cs#L83)
 * **Logging/Tracing Extensibility**
   * Allow custom **TraceWriters** to be plugged into the host via JobHostConfiguration.Tracing
