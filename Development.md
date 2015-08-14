@@ -1,6 +1,6 @@
 # Environment requirements
 
-* VS 2013 Update 5
+* VS 2013 or VS 2015
 * Add a strong name skip verification entry to since the SDK assemblies are delay signed. To do this run **sn -Vr *,31bf3856ad364e35** from a Visual Studio administrator command prompt. See [Sn.exe documentation](https://msdn.microsoft.com/en-us/library/k5b5tt23(v=vs.110).aspx) for details.  Particularly the warning about **only enabling this during development**.
 
 # Building + Running Tests
