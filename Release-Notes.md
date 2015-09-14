@@ -1,6 +1,6 @@
 Below is a summary of the the main features/bug fixes in the most recent releases.
 
-## v1.1.0-alpha2
+## v1.1.0-alpha2 (See [Azure Blog post](http://azure.microsoft.com/en-us/blog/updates-to-extensibility-model-of-webbobs-sdk-2/))
 
 * **Singleton**
   * New **SingletonAttribute** for job functions that allows you to declaratively specify that only a single instance of the function should be run at any given time (even across scaled out instances).
