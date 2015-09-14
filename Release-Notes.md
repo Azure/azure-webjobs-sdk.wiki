@@ -6,24 +6,24 @@ Below is a summary of the the main features/bug fixes in the most recent release
   * You can now bind to a **collection** of blobs (e.g. IEnumerable<CloudBlockBlob>, IEnumerable<string>, CloudBlobContainer, etc.)
   * See [the tests here](https://github.com/Azure/azure-webjobs-sdk/blob/master/test/Microsoft.Azure.WebJobs.Host.EndToEndTests/BlobBindingEndToEndTests.cs#L139) for some examples.
 * **Multiple Storage Account support**
-  * You can now use multiple storage accounts in your job functions. The account to use can be specified at the Parameter/Function/Class level using the new **StorageAccount** attribute
-  * See examples in the tests [here](https://github.com/Azure/azure-webjobs-sdk/blob/master/test/Microsoft.Azure.WebJobs.Host.EndToEndTests/MultipleStorageAccountsEndToEndTests.cs#L131)
-  * Addresses issue [#395](https://github.com/Azure/azure-webjobs-sdk/issues/395)
+  * You can now use multiple storage accounts in your job functions. The account to use can be specified at the Parameter/Function/Class level using the new **StorageAccount** attribute.
+  * See examples in the tests [here](https://github.com/Azure/azure-webjobs-sdk/blob/master/test/Microsoft.Azure.WebJobs.Host.EndToEndTests/MultipleStorageAccountsEndToEndTests.cs#L131).
+  * Addresses issue [#395](https://github.com/Azure/azure-webjobs-sdk/issues/395).
 * **Dashboard Multiple Storage Account support**
-  * The Dashboard can now correctly display Blob links to blobs in different storage accounts
-  * Addresses issue [#294](https://github.com/Azure/azure-webjobs-sdk/issues/294)
+  * The Dashboard can now correctly display Blob links to blobs in different storage accounts.
+  * Addresses issue [#294](https://github.com/Azure/azure-webjobs-sdk/issues/294).
 * **ServiceBus Multiple Storage Account support**
   * Similar to the StorageAccountAttribute discussed above, there is a **ServiceBusAccountAttribute** that allows you to specify the ServiceBus account to use in the same way.
 * **Added JobHostConfiguration.StorageClientFactory**
   * Allows you to control/customize the Azure Storage SDK clients used by the WebJobs SDK. You can use this to specify/set advanced options on CloudQueueClient/CloudBlobClient/CloudTableClient, etc.
-  * Addresses issue [#497](https://github.com/Azure/azure-webjobs-sdk/issues/497)
+  * Addresses issue [#497](https://github.com/Azure/azure-webjobs-sdk/issues/497).
 * **WebHook Trigger**
-  * A new trigger extension for triggering functions based on WebHook HTTP requests
-  * See the [azure-webjobs-sdk-extensions ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for more information
+  * A new trigger extension for triggering functions based on WebHook HTTP requests.
+  * See the [azure-webjobs-sdk-extensions ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for more information.
 * **SendGrid Binder**
   * A new binder extension allowing your functions to easily send emails using [SendGrid](https://sendgrid.com).
-  * See the [azure-webjobs-sdk-extensions ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for more information
-* Updates to all Nuget dependencies used by the SDK (moved to latest versions of all dependencies within the current major version)
+  * See the [azure-webjobs-sdk-extensions ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for more information.
+* Updates to all Nuget dependencies used by the SDK (moved to latest versions of all dependencies within the current major version).
 
 ## v1.1.0-alpha2 (See [Azure Blog post](http://azure.microsoft.com/en-us/blog/updates-to-extensibility-model-of-webbobs-sdk-2/))
 
