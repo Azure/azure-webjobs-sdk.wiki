@@ -12,9 +12,11 @@ Below is a summary of the the main features/bug fixes in the most recent release
 * **Dashboard Multiple Storage Account support**
   * The Dashboard can now correctly display Blob links to blobs in different storage accounts
   * Addresses issue [#294](https://github.com/Azure/azure-webjobs-sdk/issues/294)
+* **ServiceBus Multiple Storage Account support**
+  * Similar to the StorageAccountAttribute discussed above, there is a **ServiceBusAccountAttribute** that allows you to specify the ServiceBus account to use in the same way.
 * **Added JobHostConfiguration.StorageClientFactory**
-  * Allows you to control/customize the Azure Storage SDK clients used by the WebJobs SDK.
-  * 
+  * Allows you to control/customize the Azure Storage SDK clients used by the WebJobs SDK. You can use this to specify/set advanced options on CloudQueueClient/CloudBlobClient/CloudTableClient, etc.
+  * Addresses issue [#497](https://github.com/Azure/azure-webjobs-sdk/issues/497)
 * Updates to all Nuget dependencies used by the SDK (moved to latest versions of all dependencies within the current major version)
 ## v1.1.0-alpha2 (See [Azure Blog post](http://azure.microsoft.com/en-us/blog/updates-to-extensibility-model-of-webbobs-sdk-2/))
 
