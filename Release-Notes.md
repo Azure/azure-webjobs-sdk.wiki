@@ -17,7 +17,14 @@ Below is a summary of the the main features/bug fixes in the most recent release
 * **Added JobHostConfiguration.StorageClientFactory**
   * Allows you to control/customize the Azure Storage SDK clients used by the WebJobs SDK. You can use this to specify/set advanced options on CloudQueueClient/CloudBlobClient/CloudTableClient, etc.
   * Addresses issue [#497](https://github.com/Azure/azure-webjobs-sdk/issues/497)
+* **WebHook Trigger**
+  * A new trigger extension for triggering functions based on WebHook HTTP requests
+  * See the [azure-webjobs-sdk-extensions ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for more information
+* **SendGrid Binder**
+  * A new binder extension allowing your functions to easily send emails using [SendGrid](https://sendgrid.com).
+  * See the [azure-webjobs-sdk-extensions ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for more information
 * Updates to all Nuget dependencies used by the SDK (moved to latest versions of all dependencies within the current major version)
+
 ## v1.1.0-alpha2 (See [Azure Blog post](http://azure.microsoft.com/en-us/blog/updates-to-extensibility-model-of-webbobs-sdk-2/))
 
 * **Singleton**
