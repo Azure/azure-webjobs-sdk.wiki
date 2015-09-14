@@ -1,5 +1,21 @@
 Below is a summary of the the main features/bug fixes in the most recent releases.
 
+## v1.1.0-beta1 (In progress)
+
+* **IEnumerable binder for Blobs**
+  * You can now bind to a **collection** of blobs (e.g. IEnumerable<CloudBlockBlob>, IEnumerable<string>, CloudBlobContainer, etc.)
+  * See [the tests here](https://github.com/Azure/azure-webjobs-sdk/blob/master/test/Microsoft.Azure.WebJobs.Host.EndToEndTests/BlobBindingEndToEndTests.cs#L139) for some examples.
+* **Multiple Storage Account support**
+  * You can now use multiple storage accounts in your job functions. The account to use can be specified at the Parameter/Function/Class level using the new **StorageAccount** attribute
+  * See examples in the tests [here](https://github.com/Azure/azure-webjobs-sdk/blob/master/test/Microsoft.Azure.WebJobs.Host.EndToEndTests/MultipleStorageAccountsEndToEndTests.cs#L131)
+  * Addresses issue [#395](https://github.com/Azure/azure-webjobs-sdk/issues/395)
+* **Dashboard Multiple Storage Account support**
+  * The Dashboard can now correctly display Blob links to blobs in different storage accounts
+  * Addresses issue [#294](https://github.com/Azure/azure-webjobs-sdk/issues/294)
+* **Added JobHostConfiguration.StorageClientFactory**
+  * Allows you to control/customize the Azure Storage SDK clients used by the WebJobs SDK.
+  * 
+* Updates to all Nuget dependencies used by the SDK (moved to latest versions of all dependencies within the current major version)
 ## v1.1.0-alpha2 (See [Azure Blog post](http://azure.microsoft.com/en-us/blog/updates-to-extensibility-model-of-webbobs-sdk-2/))
 
 * **Singleton**
