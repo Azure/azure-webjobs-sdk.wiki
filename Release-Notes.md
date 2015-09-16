@@ -35,7 +35,7 @@ Below is a summary of the the main features/bug fixes in the most recent release
   * [Sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Functions.cs#L83)
 * **Logging/Tracing Extensibility**
   * Allow custom **TraceWriters** to be plugged into the host via JobHostConfiguration.Tracing
-  * Allow the Console output TraceLevel to be customized via JobHostConfiguration.Tracing.ConsoleLevel
+  * Allow the Console output TraceLevel to be customized via `JobHostConfiguration.Tracing.ConsoleLevel`. This is very useful (and recommended) for local debugging.
   * Added a new **TraceWriter binding** (similar to TextWriter) that allows functions to bind to the TraceWriter
   * [Sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Program.cs#L54)
 * **ServiceBus Messaging improvements**
