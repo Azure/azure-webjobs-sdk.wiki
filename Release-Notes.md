@@ -1,6 +1,6 @@
 Below is a summary of the the main features/bug fixes in the most recent releases.
 
-## v1.1.0-beta1 (In progress)
+## v1.1.0-beta1
 
 * **IEnumerable binder for Blobs**
   * You can now bind to a **collection** of blobs (e.g. IEnumerable<CloudBlockBlob>, IEnumerable<string>, CloudBlobContainer, etc.)
