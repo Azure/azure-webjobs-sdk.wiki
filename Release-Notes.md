@@ -43,7 +43,7 @@ Below is a summary of the the main features/bug fixes in the most recent release
   * MessagingProvider supports customization of the ServiceBus MessagingFactory and NamespaceManager
   * A new **MessageProcessor** strategy pattern allows you to specify a processor per queue/topic
   * Support message processing **concurrency** by default (previously there was no concurrency)
-  * Easy customization of **OnMessageOptions **via ServiceBusConfiguration.MessageOptions
+  * Easy customization of **OnMessageOptions** via ServiceBusConfiguration.MessageOptions
   * [Sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Program.cs#L70)
 * Lowered the JobHostQueuesConfiguration.**MaxPollingInterval** to 100ms (from 2 seconds)
 * Fixed bugs in Blob container scan logic
