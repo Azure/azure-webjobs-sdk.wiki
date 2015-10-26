@@ -2,6 +2,7 @@ Below is a summary of the the main features/bug fixes in the most recent release
 
 ## v1.1.0-rc1
 
+* Added **DisableAttribute** allowing for contitional enable/disable of triggered functions (see [sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Functions.cs#L104)).
 * Added a **CloudBlobDirectory** binding for blobs
 * Updates to Singleton 
   * allow specification of storage account (via SingletonAttribute.Account) supporting global level locks
