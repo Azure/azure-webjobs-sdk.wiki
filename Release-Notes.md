@@ -24,7 +24,7 @@ Below is a summary of the the main features/bug fixes in the most recent release
 
 * **IEnumerable binder for Blobs**
   * You can now bind to a **collection** of blobs (e.g. IEnumerable<CloudBlockBlob>, IEnumerable<string>, CloudBlobContainer, etc.)
-  * See [the tests here](http://github.com/Azure/azure-webjobs-sdk/blob/master/test/Microsoft.Azure.WebJobs.Host.EndToEndTests/BlobBindingEndToEndTests.cs#L139) for some examples.
+  * See [the tests here](http://github.com/Azure/azure-webjobs-sdk/blob/master/test/Microsoft.Azure.WebJobs.Host.EndToEndTests/BlobBindingEndToEndTests.cs#L155) for some examples.
 * **Multiple Storage Account support**
   * You can now use multiple storage accounts in your job functions. The account to use can be specified at the Parameter/Function/Class level using the new **StorageAccount** attribute.
   * See examples in the tests [here](http://github.com/Azure/azure-webjobs-sdk/blob/master/test/Microsoft.Azure.WebJobs.Host.EndToEndTests/MultipleStorageAccountsEndToEndTests.cs#L131).
