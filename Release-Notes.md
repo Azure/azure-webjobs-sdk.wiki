@@ -1,5 +1,13 @@
 Below is a summary of the the main features/bug fixes in the most recent releases.
 
+## v1.1.0-rc1
+
+* Added a **CloudBlobDirectory** binding for blobs
+* Updates to Singleton 
+  * allow specification of storage account (via SingletonAttribute.Account) supporting global level locks
+  * added **SingletonMode** allowing for Listener level singletons
+* 
+
 ## v1.1.0-beta1
 
 * **IEnumerable binder for Blobs**
