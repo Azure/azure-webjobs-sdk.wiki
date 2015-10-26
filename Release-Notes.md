@@ -9,7 +9,6 @@ Below is a summary of the the main features/bug fixes in the most recent release
   * allow specification of storage account (via SingletonAttribute.Account) supporting global level locks
   * added **SingletonMode** allowing for Listener level singletons
 * Change JobHost to start all triggered function listeners **in parallel**
-* Lots of bug fixes
 * **WebHook Trigger Updates**
   * allow WebHook functions to return custom responses (via **WebHookContext** binding)
   * added [ASP.NET WebHooks SDK](http://blogs.msdn.com/b/webdev/archive/2015/09/04/introducing-microsoft-asp-net-webhooks-preview.aspx) integration
@@ -19,6 +18,7 @@ Below is a summary of the the main features/bug fixes in the most recent release
   * see [Error Alerting](http://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Error-Alerting) for more information
 * **TimerTrigger Updates**
   * added TimerTriggerAttribute.**RunOnStartup** to allow a function to be run immediately on startup (then on schedule thereafter)
+* Lots of bug fixes
 
 ## v1.1.0-beta1
 
