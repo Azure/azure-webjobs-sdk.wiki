@@ -2,7 +2,7 @@ Below is a summary of the the main features/bug fixes in the most recent release
 
 ## v1.1.0-rc1
 
-* Added **DisableAttribute** allowing for contitional enable/disable of triggered functions (see [sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Functions.cs#L104)).
+* Added **DisableAttribute** allowing for contitional enable/disable of triggered functions (see [sample here](http://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Functions.cs#L104)).
 * Added a **CloudBlobDirectory** binding for blobs
 * Updates to Singleton 
   * allow specification of storage account (via SingletonAttribute.Account) supporting global level locks
@@ -13,25 +13,25 @@ Below is a summary of the the main features/bug fixes in the most recent release
 
 * **IEnumerable binder for Blobs**
   * You can now bind to a **collection** of blobs (e.g. IEnumerable<CloudBlockBlob>, IEnumerable<string>, CloudBlobContainer, etc.)
-  * See [the tests here](https://github.com/Azure/azure-webjobs-sdk/blob/master/test/Microsoft.Azure.WebJobs.Host.EndToEndTests/BlobBindingEndToEndTests.cs#L139) for some examples.
+  * See [the tests here](http://github.com/Azure/azure-webjobs-sdk/blob/master/test/Microsoft.Azure.WebJobs.Host.EndToEndTests/BlobBindingEndToEndTests.cs#L139) for some examples.
 * **Multiple Storage Account support**
   * You can now use multiple storage accounts in your job functions. The account to use can be specified at the Parameter/Function/Class level using the new **StorageAccount** attribute.
-  * See examples in the tests [here](https://github.com/Azure/azure-webjobs-sdk/blob/master/test/Microsoft.Azure.WebJobs.Host.EndToEndTests/MultipleStorageAccountsEndToEndTests.cs#L131).
-  * Addresses issue [#395](https://github.com/Azure/azure-webjobs-sdk/issues/395).
+  * See examples in the tests [here](http://github.com/Azure/azure-webjobs-sdk/blob/master/test/Microsoft.Azure.WebJobs.Host.EndToEndTests/MultipleStorageAccountsEndToEndTests.cs#L131).
+  * Addresses issue [#395](http://github.com/Azure/azure-webjobs-sdk/issues/395).
 * **Dashboard Multiple Storage Account support**
   * The Dashboard can now correctly display Blob links to blobs in different storage accounts.
-  * Addresses issue [#294](https://github.com/Azure/azure-webjobs-sdk/issues/294).
+  * Addresses issue [#294](http://github.com/Azure/azure-webjobs-sdk/issues/294).
 * **ServiceBus Multiple Storage Account support**
   * Similar to the StorageAccountAttribute discussed above, there is a **ServiceBusAccountAttribute** that allows you to specify the ServiceBus account to use in the same way.
 * **Added JobHostConfiguration.StorageClientFactory**
   * Allows you to control/customize the Azure Storage SDK clients used by the WebJobs SDK. You can use this to specify/set advanced options on CloudQueueClient/CloudBlobClient/CloudTableClient, etc.
-  * Addresses issue [#497](https://github.com/Azure/azure-webjobs-sdk/issues/497).
+  * Addresses issue [#497](http://github.com/Azure/azure-webjobs-sdk/issues/497).
 * **WebHook Trigger**
   * A new trigger extension for triggering functions based on WebHook HTTP requests.
-  * See the [azure-webjobs-sdk-extensions ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for more information.
+  * See the [azure-webjobs-sdk-extensions ReadMe](http://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for more information.
 * **SendGrid Binder**
   * A new binder extension allowing your functions to easily send emails using [SendGrid](https://sendgrid.com).
-  * See the [azure-webjobs-sdk-extensions ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for more information.
+  * See the [azure-webjobs-sdk-extensions ReadMe](http://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for more information.
 * Updates to all Nuget dependencies used by the SDK (moved to latest versions of all dependencies within the current major version).
 
 ## v1.1.0-alpha2 (See [Azure Blog post](http://azure.microsoft.com/en-us/blog/updates-to-extensibility-model-of-webbobs-sdk-2/))
@@ -40,35 +40,35 @@ Below is a summary of the the main features/bug fixes in the most recent release
   * New **SingletonAttribute** for job functions that allows you to declaratively specify that only a single instance of the function should be run at any given time (even across scaled out instances).
   * Behind the scenes, this distributed locking is achieved by using Blob leases.
   * Singleton locking can be based on a custom scopes, which can come from path binding (i.e. from trigger data)
-  * Support for Singleton listeners (i.e. a trigger binding can declare its listener Singleton). An example of this is [TimerTrigger](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Extensions/Timers/Listener/TimerListener.cs#L12). For a timer, you don't want it running the same schedule on multiple scaled out instances.
-  * [Sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Functions.cs#L83)
+  * Support for Singleton listeners (i.e. a trigger binding can declare its listener Singleton). An example of this is [TimerTrigger](http://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Extensions/Timers/Listener/TimerListener.cs#L12). For a timer, you don't want it running the same schedule on multiple scaled out instances.
+  * [Sample here](http://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Functions.cs#L83)
 * **Logging/Tracing Extensibility**
   * Allow custom **TraceWriters** to be plugged into the host via JobHostConfiguration.Tracing
   * Allow the Console output TraceLevel to be customized via `JobHostConfiguration.Tracing.ConsoleLevel`. This is very useful (and recommended) for local debugging.
   * Added a new **TraceWriter binding** (similar to TextWriter) that allows functions to bind to the TraceWriter
-  * [Sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Program.cs#L54)
+  * [Sample here](http://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Program.cs#L54)
 * **ServiceBus Messaging improvements**
   * Allow deep customization of Message processing via ServiceBusConfiguration.**MessagingProvider**
   * MessagingProvider supports customization of the ServiceBus MessagingFactory and NamespaceManager
   * A new **MessageProcessor** strategy pattern allows you to specify a processor per queue/topic
   * Support message processing **concurrency** by default (previously there was no concurrency)
   * Easy customization of **OnMessageOptions** via ServiceBusConfiguration.MessageOptions
-  * [Sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Program.cs#L70)
+  * [Sample here](http://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Program.cs#L70)
 * Lowered the JobHostQueuesConfiguration.**MaxPollingInterval** to 100ms (from 2 seconds)
 * Fixed bugs in Blob container scan logic
 * Misc. bug fixes
 
-## v1.1.0-alpha1 (See [Azure blog post](https://azure.microsoft.com/blog/2015/07/16/extensible-triggers-and-binders-with-azure-webjobs-sdk-1-1-0-alpha1/))
+## v1.1.0-alpha1 (See [Azure blog post](http://azure.microsoft.com/blog/2015/07/16/extensible-triggers-and-binders-with-azure-webjobs-sdk-1-1-0-alpha1/))
 
 * Open Sourced the WebJobs SDK
 * **Extensibility Model for Triggers / Binders**
-  * Allows custom triggers/binders to be authored by 3rd parties (for examples see the [azure-webjobs-sdk-extensions repo](https://github.com/Azure/azure-webjobs-sdk-extensions))
+  * Allows custom triggers/binders to be authored by 3rd parties (for examples see the [azure-webjobs-sdk-extensions repo](http://github.com/Azure/azure-webjobs-sdk-extensions))
 * New **TimerTrigger** binding for scheduled jobs
 * New **FileTrigger** binding for triggering based on file system events (includes File binding)
 * Support for custom Table binding extensions
 * Queue Processing improvements
   * Allow custom **QueueProcessors** to be defined per queue to customize message processing
   * Added JobHostQueuesConfiguration.**NewBatchThreshold** to allow for more control over concurrency
-  * [Sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Program.cs#L47)
-* Allow **AccessRights** to be specified on ServiceBusTriggerAttribute/ServiceBusAttribute (for scenarios where you might not have Manage rights). [Sample here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/ServiceBus/Functions.cs#L71)
+  * [Sample here](http://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Program.cs#L47)
+* Allow **AccessRights** to be specified on ServiceBusTriggerAttribute/ServiceBusAttribute (for scenarios where you might not have Manage rights). [Sample here](http://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/ServiceBus/Functions.cs#L71)
 * Misc. bug fixes
