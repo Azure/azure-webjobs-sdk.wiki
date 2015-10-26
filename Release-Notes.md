@@ -13,6 +13,10 @@ Below is a summary of the the main features/bug fixes in the most recent release
 * **WebHook Trigger Updates**
   * allow WebHook functions to return custom responses (via **WebHookContext** binding)
   * added [ASP.NET WebHooks SDK](http://blogs.msdn.com/b/webdev/archive/2015/09/04/introducing-microsoft-asp-net-webhooks-preview.aspx) integration
+* **Error Trigger**
+  * allow job functions to be triggered based on error rates (e.g. sliding window, custom, etc.)
+  * integrate with 3rd party services to send Email/SMS alerts
+  * see [Error Alerting](http://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Error-Alerting) for more information
 
 ## v1.1.0-beta1
 
