@@ -3,11 +3,16 @@ Below is a summary of the the main features/bug fixes in the most recent release
 ## v1.1.0-rc1
 
 * Added **DisableAttribute** allowing for contitional enable/disable of triggered functions (see [sample here](http://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Functions.cs#L104)).
+  * can dynamically enable/disable functions based on application settings
 * Added a **CloudBlobDirectory** binding for blobs
 * Updates to Singleton 
   * allow specification of storage account (via SingletonAttribute.Account) supporting global level locks
   * added **SingletonMode** allowing for Listener level singletons
-* 
+* Change JobHost to start all triggered function listeners **in parallel**
+* Lots of bug fixes
+* **WebHook Trigger Updates**
+  * allow WebHook functions to return custom responses (via **WebHookContext** binding)
+  * added [ASP.NET WebHooks SDK](http://blogs.msdn.com/b/webdev/archive/2015/09/04/introducing-microsoft-asp-net-webhooks-preview.aspx) integration
 
 ## v1.1.0-beta1
 
@@ -28,7 +33,7 @@ Below is a summary of the the main features/bug fixes in the most recent release
   * Addresses issue [#497](http://github.com/Azure/azure-webjobs-sdk/issues/497).
 * **WebHook Trigger**
   * A new trigger extension for triggering functions based on WebHook HTTP requests.
-  * See the [azure-webjobs-sdk-extensions ReadMe](http://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for more information.
+  * See the [WebHooks Walkthrough](http://github.com/Azure/azure-webjobs-sdk-extensions/wiki/WebHooks-Walkthrough) for more information.
 * **SendGrid Binder**
   * A new binder extension allowing your functions to easily send emails using [SendGrid](https://sendgrid.com).
   * See the [azure-webjobs-sdk-extensions ReadMe](http://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for more information.
