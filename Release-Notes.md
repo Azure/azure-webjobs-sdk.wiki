@@ -6,6 +6,7 @@ Below is a summary of the the main features/bug fixes in the most recent release
   * The attribute can be applied at the class/method level. A global timeout can also be specified via `JobHostConfiguration.FunctionTimeout`
   * To receive the timeout cancellation, a function must include a `CancellationToken` parameter
   * The function should pass the token along to any sub Tasks that are initiated. If the function is not async, it can poll the token for cancellation (`CancellationToken.IsCancellationRequested`), or use the other CancellationToken monitoring methods.
+  * [sample here](http://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Functions.cs)
 * Added **DisableAttribute** allowing for contitional enable/disable of triggered functions (see [sample here](http://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Functions.cs#L104)).
   * e.g. you can dynamically enable/disable functions based on application settings
 * Added a **CloudBlobDirectory** binding for blobs
