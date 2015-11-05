@@ -2,7 +2,7 @@ Below is a summary of the the main features/bug fixes in the most recent release
 
 ## v1.1.0-rc1
 
-* Added **TimeoutAttribute** allowing functions to declaratively request function cancellation when the timeout expires. This builds on our existing `CancellationToken` binding support.
+* Added **TimeoutAttribute** allowing functions to declaratively request function cancellation when a timeout expires. This builds on our existing `CancellationToken` binding support.
   * The attribute can be applied at the class/method level. A global timeout can also be specified via `JobHostConfiguration.FunctionTimeout`.
   * To receive the timeout cancellation, a function must include a `CancellationToken` parameter
   * The function should pass the token along to any sub Tasks that are initiated. If the function is not async, it can poll the token for cancellation (`CancellationToken.IsCancellationRequested`), or use the other CancellationToken monitoring methods.
