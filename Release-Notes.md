@@ -1,5 +1,8 @@
 Below is a summary of the the main features/bug fixes in the most recent releases.
 
+## v1.1.0
+See below for all the features in 1.1.0. Check out the [WebJobs SDK Extensions repo](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki) for new triggers such as Files, Timers, SendGrid, WebHooks and more. 
+
 ## v1.1.0-rc1
 
 * Added **TimeoutAttribute** allowing functions to declaratively request function cancellation when a timeout expires. This builds on our existing `CancellationToken` binding support.
