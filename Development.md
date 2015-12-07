@@ -16,5 +16,5 @@
 
 * Set up the dashboard account environment variables
   * `StorageAccount` - Set this to the storage account that you've configured the SDK to use
-* In the WebJobs sln, right click and "View in Browser"
+* In the WebJobs soluction, right click and "View in Browser"
 * Once the Dashboard page loads, click "Functions" to view recently executed functions, etc.
