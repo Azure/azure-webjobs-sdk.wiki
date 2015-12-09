@@ -35,14 +35,14 @@ See below for all the features in 1.1.0. Check out the [WebJobs SDK Extensions r
   * See [the tests here](http://github.com/Azure/azure-webjobs-sdk/blob/master/test/Microsoft.Azure.WebJobs.Host.EndToEndTests/BlobBindingEndToEndTests.cs#L155) for some examples.
 * **Multiple Storage Account support**
   * You can now use multiple storage accounts in your job functions. The account to use can be specified at the Parameter/Function/Class level using the new **StorageAccount** attribute.
-  * See sample [here]https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Functions.cs).
+  * See sample [here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Functions.cs).
   * Addresses issue [#395](http://github.com/Azure/azure-webjobs-sdk/issues/395).
 * **Dashboard Multiple Storage Account support**
   * The Dashboard can now correctly display Blob links to blobs in different storage accounts.
   * Addresses issue [#294](http://github.com/Azure/azure-webjobs-sdk/issues/294).
 * **ServiceBus Multiple Storage Account support**
   * Similar to the StorageAccountAttribute discussed above, there is a **ServiceBusAccountAttribute** that allows you to specify the ServiceBus account to use in the same way.
-  * See sample [here]https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Functions.cs)
+  * See sample [here](https://github.com/Azure/azure-webjobs-sdk-samples/blob/master/BasicSamples/MiscOperations/Functions.cs)
 * **Added JobHostConfiguration.StorageClientFactory**
   * Allows you to control/customize the Azure Storage SDK clients used by the WebJobs SDK. You can use this to specify/set advanced options on CloudQueueClient/CloudBlobClient/CloudTableClient, etc.
   * Addresses issue [#497](http://github.com/Azure/azure-webjobs-sdk/issues/497).
