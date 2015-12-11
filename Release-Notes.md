@@ -5,7 +5,7 @@ Below is a summary of the the main features/bug fixes in the most recent release
 * Added **TraceLevelAttribute** to allow job functions to declare the level of Console/Dashboard logging to perform for that function. By setting the level to `TraceLevel.Off` a function can opt out of Dashboard logging (since this logging introduces a bit of overhead) to increase throughput. If the TraceLevel is set to `TraceLevel.Error` for a function, successful invocations will not produce logs, but if a function errors it will produce logs (both Console and Dashboard).
 * Added a new virtual method **MessagingProvider.CreateMessageReceiver** to allow users to further customize MessageReceivers as needed. For example, you can now configure advanced options like **PrefetchCount**, etc.
 * Added **ServiceBusConfiguration.PrefetchCount** as a top level configuration setting.
-* Added byte[] bindings for BlobAttribute and BlobTriggerAttribute.
+* Added **byte[] bindings** for BlobAttribute and BlobTriggerAttribute. You can now bind blobs to a byte[] for both input and output.
 
 ## v1.1.0
 See below for all the features in 1.1.0. Check out the [WebJobs SDK Extensions repo](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki) for new triggers such as Files, Timers, SendGrid, WebHooks and more. 
