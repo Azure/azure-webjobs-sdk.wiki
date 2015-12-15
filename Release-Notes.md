@@ -37,7 +37,7 @@ See below for all the features in 1.1.0. Check out the [WebJobs SDK Extensions r
 
 ## v1.1.0-beta1
 
-* **IEnumerable binder for Blobs**
+* **IEnumerable binding for Blobs**
   * You can now bind to a **collection** of blobs (e.g. IEnumerable<CloudBlockBlob>, IEnumerable<string>, CloudBlobContainer, etc.)
   * See [the tests here](http://github.com/Azure/azure-webjobs-sdk/blob/master/test/Microsoft.Azure.WebJobs.Host.EndToEndTests/BlobBindingEndToEndTests.cs#L155) for some examples.
 * **Multiple Storage Account support**
