@@ -58,7 +58,7 @@ public static void RemoveItem([QueueTrigger("remove-item")] string message)
 }
 ```
 
-The default scope for a lock is `SingletonScope.Function' meaning the lock scope (the blob lease path) is tied to the fully qualified function name. To lock across functions, you need a lock that is **shared**. To do this, you specify `SingletonScope.Host` and use a descriptive scope ID name that is meaningful and the same across all the functions (in this example "ItemsLock"). You'll want to choose a scope ID value that is unique to each scenario.
+The default scope for a lock is `SingletonScope.Function` meaning the lock scope (the blob lease path) is tied to the fully qualified function name. To lock across functions, you need a lock that is **shared**. To do this, you specify `SingletonScope.Host` and use a descriptive scope ID name that is meaningful and the same across all the functions (in this example "ItemsLock"). You'll want to choose a scope ID value that is unique to each scenario.
 
 # Viewing Lease Blobs
 
