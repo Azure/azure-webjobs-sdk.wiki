@@ -12,7 +12,7 @@ public static async Task ProcessImage([BlobTrigger("images")] Stream image)
 
 In this example, only a single instance of the `ProcessImage` function will run at any time. When the function is triggered by a new image being added to the `images` container, the runtime will first attempt to acquire the lock (blob lease). Once acquired, the lock is held (and the blob lease is renewed) for the duration of the function execution, ensuring no other instances will run. If another function instance is triggered while this function is running it will wait for the lock, periodically polling for it.
 
-Timer Trigger now uses this singleton feature to ensure that only instance of the Timer Trigger fires when you scale out your workload to multiple instances. I.e., for a scheduled job, you don’t want multiple scaled out instances to be invoked for each schedule occurrence – you only want to be notified once.
+Singleton lock details are also shown in the WebJobs Dashboard, including the current lock status, as well as how long the function waited for the lock before acquiring it.
 
 Singleton uses [Azure Blob Leases](http://justazure.com/azure-blob-storage-part-8-blob-leases/) under the covers to implement distributed locking. All the complexities of managing the blob leases, lease renewals, etc. are handled by the SDK.
 
@@ -38,3 +38,6 @@ You can specify a **scope expression/value** on the Singleton which will ensure 
             public string Description { get; set; }
         }
 ```
+
+# Listener Locks
+
