@@ -24,8 +24,7 @@ You can specify a **scope expression/value** on the Singleton which will ensure 
 
 ```csharp
 [Singleton("{Region}")]
-public static async Task ProcessWorkItem(
-     [QueueTrigger("workitems")] WorkItem workItem)
+public static async Task ProcessWorkItem([QueueTrigger("workitems")] WorkItem workItem)
 {
      // Process the work item
 }
