@@ -1,6 +1,6 @@
 # Overview
 
-The WebJobs SDK facilitates common distributed locking scenarios via its `SingletonAttribute`. You can simply apply `Singleton` to a job function as follows to ensure that all invocations of that function will be serialized, even across scaled out instances. This is useful if your function needs to access other distributed resources or perform other operations that should not/cannot be performed concurrently.
+The WebJobs SDK facilitates common **distributed locking** scenarios via its `SingletonAttribute`. You can simply apply `Singleton` to a job function as follows to ensure that all invocations of that function will be serialized, even across scaled out instances. This is useful if your function needs to access other distributed resources or perform other operations that should not/cannot be performed concurrently.
 
 ```csharp
 [Singleton]
@@ -12,9 +12,9 @@ public static async Task ProcessImage([BlobTrigger("images")] Stream image)
 
 In this example, only a single instance of the `ProcessImage` function will run at any time. When the function is triggered by a new image being added to the `images` container, the runtime will first attempt to acquire the lock (blob lease). Once acquired, the lock is held (and the blob lease is renewed) for the duration of the function execution, ensuring no other instances will run. If another function instance is triggered while this function is running it will wait for the lock, periodically polling for it.
 
-Singleton lock details are also shown in the WebJobs Dashboard, including the current lock status, as well as how long the function waited for the lock before acquiring it.
-
 Singleton uses [Azure Blob Leases](http://justazure.com/azure-blob-storage-part-8-blob-leases/) under the covers to implement distributed locking. All the complexities of managing the blob leases, lease renewals, etc. are handled by the SDK.
+
+Singleton lock details are also shown in the WebJobs Dashboard, including the current lock status, as well as how long the function waited for the lock before acquiring it.
 
 # Scenarios
 
