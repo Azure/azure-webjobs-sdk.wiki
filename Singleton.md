@@ -39,7 +39,7 @@ You can specify a **scope expression/value** on the Singleton which will ensure 
         }
 ```
 
-# Locking Across Different Functions
+## Locking Across Different Functions
 
 In addition to using Singleton locks scoped to a single function, you can also declare locks that work **across multiple functions**. In this example we show two functions that can be triggered independently, but we want to ensure that only one of them runs at any given time:
 
@@ -58,6 +58,10 @@ public static void RemoveItem([QueueTrigger("remove-item")] string message)
 ```
 
 The default scope for a lock is `SingletonScope.Function' meaning the lock scope (the blob lease path) is tied to the fully qualified function name. To lock across functions, you need a lock that is **shared**. To do this, you specify `SingletonScope.Host` and use a descriptive scope ID name that is meaningful and the same across all the functions (in this example "ItemsLock").
+
+# Viewing Lease Blobs
+
+All the lease blobs used by Singleton can be found in the `azure-webjobs-host` container in your storage account under path "locks".
 
 # Listener Locks
 
