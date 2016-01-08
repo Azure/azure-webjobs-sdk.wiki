@@ -16,6 +16,8 @@ Singleton uses [Azure Blob Leases](http://justazure.com/azure-blob-storage-part-
 
 Singleton lock details are also shown in the **WebJobs Dashboard**, including the current lock status for an in progress function execution, as well as how long the function waited for the lock before acquiring it. You can use these details to view and manage lock contention.
 
+![](https://github.com/Azure/azure-webjobs-sdk/blob/master/img/singleton-dashboard.jpg)
+
 As with regular in process thread concurrency management (e.g. via C# `lock`), you need to think carefully about **lock contention**, and design your system in a way that minimizes contention as much as possible.
 
 # Scenarios
