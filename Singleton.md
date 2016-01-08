@@ -1,6 +1,6 @@
 # Overview
 
-The WebJobs SDK facilitates common **distributed locking** scenarios via its `SingletonAttribute`. You can simply apply `Singleton` to a job function as follows to ensure that all invocations of that function will be serialized, even across scaled out instances. This is useful if your function needs to access other distributed resources or perform other operations that should not/cannot be performed concurrently.
+The WebJobs SDK facilitates common **distributed locking** scenarios via its `SingletonAttribute`. You can simply apply `SingletonAttribute` to a job function as follows to ensure that all invocations of that function will be serialized, even across scaled out instances. This is useful if your function needs to access other distributed resources or perform other operations that should not/cannot be performed concurrently.
 
 ```csharp
 [Singleton]
