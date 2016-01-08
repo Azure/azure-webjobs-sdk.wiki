@@ -14,7 +14,7 @@ In this example, only a single instance of the `ProcessImage` function will run 
 
 Singleton uses [Azure Blob Leases](http://justazure.com/azure-blob-storage-part-8-blob-leases/) under the covers to implement distributed locking. All of the complexities of managing the blob leases, lease renewals, etc. are handled by the SDK.
 
-Singleton lock details are also shown in the WebJobs Dashboard, including the current lock status, as well as how long the function waited for the lock before acquiring it. You can use these details to view and manage lock contention.
+Singleton lock details are also shown in the **WebJobs Dashboard**, including the current lock status for an in progress function execution, as well as how long the function waited for the lock before acquiring it. You can use these details to view and manage lock contention.
 
 As with regular in process thread concurrency management (e.g. via C# `lock`), you need to think carefully about **lock contention**, and design your system in a way that minimizes contention as much as possible.
 
