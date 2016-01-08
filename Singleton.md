@@ -61,7 +61,7 @@ The default scope for a lock is `SingletonScope.Function' meaning the lock scope
 
 # Viewing Lease Blobs
 
-All the lease blobs used by Singleton can be found in the `azure-webjobs-host` container in your storage account under path "locks".
+All the lease blobs used by Singleton can be found in the `azure-webjobs-host` container in your storage account under path "locks". For example, the lease blob path for the first `ProcessImage` example above might be `locks/061851c758f04938a4426aa9ab3869c0/WebJobs.Functions.ProcessImage`. All paths will include the JobHost ID, in this case 061851c758f04938a4426aa9ab3869c0.
 
 # Listener Locks
 
