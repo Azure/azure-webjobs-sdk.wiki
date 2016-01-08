@@ -1,1 +1,3 @@
-The WebJobs SDK facilitates common distributed locking scenarios via its `SingletonAttribute`.
+The WebJobs SDK facilitates common distributed locking scenarios via its `SingletonAttribute`. You can simply apply `Singleton` to a job function as follows to ensure that all invocations of that function will be serialized, even across scaled out instances:
+
+Singleton uses [Azure Blob Leases](http://justazure.com/azure-blob-storage-part-8-blob-leases/) under the covers to implement distributed locking. All the complexities of managing the blob leases, lease renewals, etc. are handled by the SDK.
