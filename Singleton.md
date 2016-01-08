@@ -3,12 +3,12 @@
 The WebJobs SDK facilitates common distributed locking scenarios via its `SingletonAttribute`. You can simply apply `Singleton` to a job function as follows to ensure that all invocations of that function will be serialized, even across scaled out instances. This is useful if your function needs to access other distributed resources or perform other operations that should not/cannot be performed concurrently.
 
 ```csharp
-        [Singleton]
-        public static async Task ProcessBlob(
-            [BlobTrigger("output/{name}.{ext}")] Stream blob)
-        {
-            // Process the blob
-        }
+[Singleton]
+public static async Task ProcessBlob(
+[BlobTrigger("output/{name}.{ext}")] Stream blob)
+{
+     // Process the blob
+}
 ```
 
 In this example, only a single instance of the `ProcessBlob` function will run at any time.
