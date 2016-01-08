@@ -23,7 +23,7 @@ Singleton lock details are also shown in the WebJobs Dashboard, including the cu
 You can specify a **scope expression/value** on the Singleton which will ensure that all executions of the function at that scope will be serialized. For example, in the following example the scope expression binds to the `Region` value of the incoming message. If the queue contains 3 messages in Regions "East", "East" and "West" respectively, then the messages that have region "East" will be executed as serially while the message with region “West” will be executed in parallel with those.
 
 ```csharp
-        [Singleton(@"{Region}")]
+        [Singleton("{Region}")]
         public static async Task ProcessWorkItem(
             [QueueTrigger("workitems")] WorkItem workItem)
         {
@@ -38,6 +38,26 @@ You can specify a **scope expression/value** on the Singleton which will ensure 
             public string Description { get; set; }
         }
 ```
+
+# Locking Across Different Functions
+
+In addition to using Singleton locks scoped to a single function, you can also declare locks that work **across multiple functions**. In this example we show two functions that can be triggered independently, but we want to ensure that only one of them runs at any given time:
+
+```charp
+[Singleton("ItemsLock", SingletonScope.Host)]
+public static void AddItem([QueueTrigger("add-item")] string message)
+{
+     // Perform the add operation
+}
+
+[Singleton("ItemsLock", SingletonScope.Host)]
+public static void RemoveItem([QueueTrigger("remove-item")] string message)
+{
+     // Perform the remove operation
+}
+```
+
+The default scope for a lock is `SingletonScope.Function' meaning the lock scope (the blob lease path) is tied to the fully qualified function name. To lock across functions, you need a lock that is **shared**. To do this, you specify `SingletonScope.Host` and use a descriptive scope ID name that is meaningful and the same across all the functions (in this example "ItemsLock").
 
 # Listener Locks
 
