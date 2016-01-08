@@ -4,14 +4,13 @@ The WebJobs SDK facilitates common distributed locking scenarios via its `Single
 
 ```csharp
 [Singleton]
-public static async Task ProcessImage(
-[BlobTrigger("images")] Stream image)
+public static async Task ProcessImage([BlobTrigger("images")] Stream image)
 {
      // Process the image
 }
 ```
 
-In this example, only a single instance of the `ProcessImage` function will run at any time.
+In this example, only a single instance of the `ProcessImage` function will run at any time. When the function is triggered by a new image being added to the `images` container, the runtime will first attempt to acquire the lock (blob lease). Once acquired, the lock is held (and the blob lease is renewed) for the duration of the function execution, ensuring no other instances will run. If another function instance is triggered while this function is running it will wait for the lock, periodically polling for it.
 
 Timer Trigger now uses this singleton feature to ensure that only instance of the Timer Trigger fires when you scale out your workload to multiple instances. I.e., for a scheduled job, you don’t want multiple scaled out instances to be invoked for each schedule occurrence – you only want to be notified once.
 
