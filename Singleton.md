@@ -1,0 +1,1 @@
+The WebJobs SDK facilitates common distributed locking scenarios via its `SingletonAttribute`.
