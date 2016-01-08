@@ -23,20 +23,20 @@ Singleton lock details are also shown in the WebJobs Dashboard, including the cu
 You can specify a **scope expression/value** on the Singleton which will ensure that all executions of the function at that scope will be serialized. For example, in the following example the scope expression binds to the `Region` value of the incoming message. If the queue contains 3 messages in Regions "East", "East" and "West" respectively, then the messages that have region "East" will be executed as serially while the message with region “West” will be executed in parallel with those.
 
 ```csharp
-        [Singleton("{Region}")]
-        public static async Task ProcessWorkItem(
-            [QueueTrigger("workitems")] WorkItem workItem)
-        {
-            // Process the work item
-        }
+[Singleton("{Region}")]
+public static async Task ProcessWorkItem(
+     [QueueTrigger("workitems")] WorkItem workItem)
+{
+     // Process the work item
+}
 
-        public class WorkItem
-        {
-            public int ID { get; set; }
-            public string Region { get; set; }
-            public int Category { get; set; }
-            public string Description { get; set; }
-        }
+public class WorkItem
+{
+     public int ID { get; set; }
+     public string Region { get; set; }
+     public int Category { get; set; }
+     public string Description { get; set; }
+}
 ```
 
 ## Locking Across Different Functions
