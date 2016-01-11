@@ -8,7 +8,8 @@ Below is a summary of the the main features/bug fixes in the most recent release
 * Added a new virtual method **MessagingProvider.CreateMessageReceiver** to allow users to further customize MessageReceivers as needed. For example, you can now configure advanced options like **PrefetchCount**, etc.
 * Added **ServiceBusConfiguration.PrefetchCount** as a top level configuration setting.
 * Added **byte[] bindings** for BlobAttribute and BlobTriggerAttribute. You can now bind blobs to a byte[] for both input and output.
-* Making our Azure Storage SDK package version requirement explicit to prevent accidental upgrade issues (since the SDK currently only works with version 5.0.2 and below. The package dependency is now set to **[4.3.0, 5.0.2]**. 
+* Making our Azure Storage SDK package version requirement explicit to prevent accidental upgrade issues (since the SDK currently only works with version 5.0.2 and below. The package dependency is now set to **[4.3.0, 5.0.2]**.
+* Fixed several customer reported bugs
 
 ## v1.1.0
 See below for all the features in 1.1.0. Check out the [WebJobs SDK Extensions repo](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki) for new triggers such as Files, Timers, SendGrid, WebHooks and more. 
