@@ -2,7 +2,8 @@ Below is a summary of the the main features/bug fixes in the most recent release
 
 ## v1.1.1 (Prerelease)
 
-* Added `JobHostConfiguration.IsDevelopment` flag and a corresponding `JobHostConfiguration.UseDevelopmentSettings()` method to facilitate local development. See the [Running Locally](https://github.com/Azure/azure-webjobs-sdk/wiki/Running-Locally) wiki page for details.
+* Added support for **cross function** singleton locking via `SingletonScope.Host`. See the [Singleton](https://github.com/Azure/azure-webjobs-sdk/wiki/Singleton) wiki page for more information.
+* Added a `JobHostConfiguration.IsDevelopment` flag and a corresponding `JobHostConfiguration.UseDevelopmentSettings()` method to facilitate local development. See the [Running Locally](https://github.com/Azure/azure-webjobs-sdk/wiki/Running-Locally) wiki page for details.
 * Added **TraceLevelAttribute** to allow job functions to declare the level of Console/Dashboard logging to perform for that function. By setting the level to `TraceLevel.Off` a function can opt out of Dashboard logging (since this logging introduces a bit of overhead) to increase throughput. If the TraceLevel is set to `TraceLevel.Error` for a function, successful invocations will not produce logs, but if a function errors it will produce logs (both Console and Dashboard).
 * Added a new virtual method **MessagingProvider.CreateMessageReceiver** to allow users to further customize MessageReceivers as needed. For example, you can now configure advanced options like **PrefetchCount**, etc.
 * Added **ServiceBusConfiguration.PrefetchCount** as a top level configuration setting.
