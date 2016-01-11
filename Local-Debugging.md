@@ -1,3 +1,7 @@
+# Overview
+
+# Development Settings
+
 You can use the `JobHostConfiguration.IsDevelopment` property and `JobHostConfiguration.UseDevelopmentSettings` method to conditionally configure certain options to facilitate local development. To configure your machine for local development, set a local environment variable named `AzureWebJobsEnv` with value `Development`. Once you've done that, you can modify your startup code as follows:
 
 ```csharp
