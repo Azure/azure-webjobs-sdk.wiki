@@ -1,4 +1,4 @@
-# Overview
+#& Overview
 
 The WebJobs SDK facilitates common **distributed locking** scenarios via its `SingletonAttribute`. You can simply apply `SingletonAttribute` to a job function to ensure that all invocations of that function will be **serialized**, even across scaled out instances. This is useful if your function needs to access other distributed resources or perform other operations that should not/cannot be performed concurrently.
 
@@ -28,7 +28,7 @@ Not concurrency scenarios will require use of Singleton. Some triggers have *inh
 
 However, for triggers that don't support concurrency control inherently, or if you want to do more advanced locking via Singleton scopes (see below), Singleton is the right way to go.
 
-# Scenarios
+## Scenarios
 
 ## Scope Values
 
@@ -50,7 +50,7 @@ public class WorkItem
 }
 ```
 
-## Locking Across Different Functions
+### Locking Across Different Functions
 
 In addition to using Singleton locks scoped to a single function, you can also declare locks that work **across multiple functions**. In this example we show two functions that can be triggered independently, but we want to ensure that only one of them runs at any given time:
 
@@ -70,10 +70,10 @@ public static void RemoveItem([QueueTrigger("remove-item")] string message)
 
 The default scope for a lock is `SingletonScope.Function` meaning the lock scope (the blob lease path) is tied to the fully qualified function name. To lock across functions, you need a lock that is **shared**. To do this, you specify `SingletonScope.Host` and use a descriptive scope ID name that is meaningful and the same across all the functions (in this example "ItemsLock"). You'll want to choose a scope ID value that is unique to each scenario.
 
-# Viewing Lease Blobs
+## Viewing Lease Blobs
 
 All the lease blobs used by Singleton can be found in the `azure-webjobs-host` container in your storage account under path "locks". For example, the lease blob path for the first `ProcessImage` example above might be `locks/061851c758f04938a4426aa9ab3869c0/WebJobs.Functions.ProcessImage`. All paths will include the JobHost ID, in this case 061851c758f04938a4426aa9ab3869c0.
 
-# Listener Locks
+## Listener Locks
 
 By default all Singleton locks use mode `SingletonMode.Function`. Singleton also supports `SingletonMode.Listener` for triggered functions. This lock type ensures that the **listener** for the triggered function (e.g. a queue listener) will only run on a single instance. Listener locks are acquired on startup of the JobHost. If 3 scaled out instances all start at the same time, only one of the instances will acquire the lock and only one listener will start. A good example of this is the `TimerTrigger` extension used for functions invoked on a CRON schedule. You only want a single instance of your scheduled function running across instances. `TimerTrigger` uses an implicit listener lock behind the scenes to accomplish this. More details on this can be found [here](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/TimerTrigger).
