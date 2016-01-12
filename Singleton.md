@@ -20,11 +20,13 @@ Singleton lock details are also shown in the **WebJobs Dashboard**, including th
 
 As with regular in process thread concurrency management (e.g. via C# `lock`), you need to think carefully about **lock contention**, and design your system in a way that minimizes contention as much as possible.
 
-Not concurrency scenarios will require use of Singleton. Some triggers have *inherent support* for concurrency management via their configuration settings. You can use those settings to ensure that our function runs singleton on a **single instance**. To ensure only a single instance of the function is running **across scaled out instances**, you can apply a listener level Singleton lock on the function (e.g. `[Singleton(Mode = SingletonMode.Listener)]`). The configuration knobs for some of the triggers are:
+Not concurrency scenarios will require use of Singleton. Some triggers have *inherent support* for concurrency management via their configuration settings. In such cases it will likely be more efficient for you to use the inbuilt support. You can use those settings to ensure that your function runs singleton on a **single instance**. To ensure only a single instance of the function is running **across scaled out instances**, you can apply a listener level Singleton lock on the function (e.g. `[Singleton(Mode = SingletonMode.Listener)]`). The configuration knobs for some of the triggers are:
 
 * **QueueTrigger** - You can set `JobHostConfiguration.Queues.BatchSize` to 1
 * **ServiceBusTrigger** - You can set `ServiceBusConfiguration.MessageOptions.MaxConcurrentCalls` to 1
 * **FileTrigger** - You can set `FileProcessor.MaxDegreeOfParallelism` to 1
+
+However, for triggers that don't support concurrency control inherently, or if you want to do more advanced locking via Singleton scopes (see below), Singleton is the right way to go.
 
 # Scenarios
 
