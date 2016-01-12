@@ -30,7 +30,7 @@ However, for triggers that don't support concurrency control inherently, or if y
 
 ## Scenarios
 
-## Scope Values
+### Scope Values
 
 You can specify a **scope expression/value** on the Singleton which will ensure that all executions of the function at that scope will be serialized. Implementing more granular locking in this way can allow for some level of parallelism for your function, while serializing other invocations as dictated by your requirements. For example, in the following example the scope expression binds to the `Region` value of the incoming message. If the queue contains 3 messages in Regions "East", "East" and "West" respectively, then the messages that have region "East" will be executed as serially while the message with region "West" will be executed in parallel with those.
 
