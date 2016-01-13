@@ -1,4 +1,4 @@
-To get the very latest prerelease builds of the SDK and related packages, you can pull from our [azure-appservice](http://www.myget.org/feed/Packages/azure-appservice) feed.
+To get the very latest prerelease builds of the SDK and related packages, you can pull from our [azure-appservice](http://myget.org/gallery/azure-appservice) feed.
 
 To set VS up for this you:
 * Open "Manage NuGet Packages" and click the "Settings" button
