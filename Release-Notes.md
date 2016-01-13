@@ -1,6 +1,6 @@
 Below is a summary of the the main features/bug fixes in the most recent releases.
 
-## v1.1.1 (Prerelease)
+## v1.1.1
 
 * Added support for **cross function** singleton locking via `SingletonScope.Host`. See the [Singleton](https://github.com/Azure/azure-webjobs-sdk/wiki/Singleton) wiki page for more information.
 * Added a `JobHostConfiguration.IsDevelopment` flag and a corresponding `JobHostConfiguration.UseDevelopmentSettings()` method to facilitate local development. See the [Running Locally](https://github.com/Azure/azure-webjobs-sdk/wiki/Running-Locally) wiki page for details.
