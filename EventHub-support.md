@@ -54,8 +54,46 @@ AddSender() will initialize an EventHubClient. AddReceiver() will initialize an 
 Use the [EventTrigger] attribute to listen on queues. 
 Depending on your function signature, you can receive a batch of messages or a single message. Use a batch signature to handle high throughput. 
 
+Examples of bindings to receive one event:
+```CSharp
+void HandleOne([EventHub("MyHub")] EventData event); // using the EventHub SDK's native message type
+void HandleOne([EventHub("MyHub")] string event); // as a string 
+void HandleOne([EventHub("MyHub")] MyUserType event); // as a poco, via JSON serialization
+```
 
+Or receiving a batch of events. This is important if you need to handle a high volume of events
+void HandleBatch([EventHub("MyHub")] EventData[] events); 
+void HandleBatch([EventHub("MyHub")] string[] events); 
+void HandleBatch([EventHub("MyHub")] MyUserType[] events); 
+
+WebJobs SDK will checkpoint the context after the batch is handled. 
 
 # Sending Events
 Use the [Event] attribute to send messages out to an event hub. 
 
+All the output bindings eventually boil down to calling IAsyncCollector<EventData>
+
+Binding via out parameters to send a single event 
+```csharp
+void SendOne([EventHub("MyHub")] out EventData output);
+void SendOne([EventHub("MyHub")] out string output);
+void SendOne([EventHub("MyHub")] out MyUserType output);
+```
+
+Binding via an out-array to send multiple events 
+```csharp
+void SendBatch([EventHub("MyHub")] out EventData[] output);
+void SendBatch([EventHub("MyHub")] out string[] output);
+void SendBatch([EventHub("MyHub")] out MyUserType[] output);
+```
+
+Binding via the Collector interfaces. These compose with the element types above. 
+```csharp
+Task SendBatchAsync([EventHub("MyHub")] IAsyncCollector<EventData> output);
+void SendBatch([EventHub("MyHub")] ICollector<EventData> output);
+
+Task SendBatchAsync([EventHub("MyHub")] IAsyncCollector<string> output);
+void SendBatch([EventHub("MyHub")] ICollector<MyUserType> output);
+```
+
+For model binding, pick the signature that's right for you.
