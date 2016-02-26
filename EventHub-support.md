@@ -62,9 +62,11 @@ void HandleOne([EventHub("MyHub")] MyUserType event); // as a poco, via JSON ser
 ```
 
 Or receiving a batch of events. This is important if you need to handle a high volume of events
+```CSharp
 void HandleBatch([EventHub("MyHub")] EventData[] events); 
 void HandleBatch([EventHub("MyHub")] string[] events); 
 void HandleBatch([EventHub("MyHub")] MyUserType[] events); 
+```
 
 WebJobs SDK will checkpoint the context after the batch is handled. 
 
