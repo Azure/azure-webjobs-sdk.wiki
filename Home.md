@@ -15,6 +15,7 @@ The related repo [azure-webjobs-sdk-extensions](https://github.com/Azure/azure-w
 
 * [Azure WebJobs resources](http://azure.microsoft.com/en-us/documentation/articles/websites-webjobs-resources/)
 * [Azure WebJobs APIs](https://github.com/projectkudu/kudu/wiki/WebJobs-API)
+* [Quick Reference Bindings PDF](http://go.microsoft.com/fwlink/?LinkID=524028&clcid=0x409)
 
 # Samples
 
