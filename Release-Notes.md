@@ -1,5 +1,9 @@
 Below is a summary of the the main features/bug fixes in the most recent releases.
 
+## v1.1.2
+
+* This release was a hotfix release. The only change in this release was to remove the Azure Storage SDK version cap we had in place. See [this issue](https://github.com/Azure/azure-webjobs-sdk/issues/700) for more details on that.
+
 ## v1.1.1
 
 * Added support for **cross function** singleton locking via `SingletonScope.Host`. See the [Singleton](https://github.com/Azure/azure-webjobs-sdk/wiki/Singleton) wiki page for more information.
