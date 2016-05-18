@@ -1,7 +1,7 @@
 EventHub is a queuing system designed for high throughput (1000s of messages a second). WebJobs has bindings to EventHub with similar semantics to how you bind to Azure Queues  or Service Bus Queues.  
 See https://azure.microsoft.com/en-us/documentation/articles/event-hubs-api-overview/ for details on EventHubs. 
 
-The bindings live in the service bus extension, as EventHubs are part of ServiceBus. The bindings build on top of the existing EventHub client SDK.  You can refer to the underlying EventHub types:
+The bindings live in the WebJobs service bus extension, as EventHubs are part of ServiceBus. The bindings build on top of the existing EventHub client SDK.  You can refer to the underlying EventHub types:
 - EventHubClient  for sending messages
 - EventProcessorHost for listening on messages
 - EventData as the "native" type for using a message. 
@@ -14,6 +14,8 @@ Trigger() will listen on one event and emit a new event with an incremented coun
 Note this sample is binding against EventHubs without ever referring directly to the event hubs SDK. 
 
 ```csharp
+        // Include WebJobs.ServiceBus extension to get [EventHub] and [EventHubTrigger] attributes. 
+
         public class BasicTest
         {
             public class Payload
@@ -49,6 +51,17 @@ AddSender() will initialize an EventHubClient. AddReceiver() will initialize an 
 
 ```
 
+You can also do advanced configuration to directly supply an EventHubClient or EventProcessHost object directly to the configuration. 
+
+```CSharp
+            var eventHubConfig = new EventHubConfiguration();
+            string eventHubName = "MyHubName";
+            EventHubClient myClient = ... ; // create the client yourself
+            eventHubConfig.AddEventHubClient(eventHubName, myClient);
+
+            EventProcessorHost myListener = ...; // create the listener yourself
+            eventHubConfig.AddEventProcessorHost(eventHubName, myListener);
+```
 
 # Receiving events 
 Use the [EventTrigger] attribute to listen on queues. 
