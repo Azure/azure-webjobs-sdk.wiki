@@ -20,4 +20,4 @@ Some of the settings `JobHostConfiguration.UseDevelopmentSettings` configures in
 
 * sets `JobHostConfiguration.Tracing.ConsoleLevel` to `TraceLevel.Verbose` to maximize logging output
 * sets `JobHostConfiguration.Queues.MaxPollingInterval` to a low value to ensure queue methods are triggered immediately
-* sets `JobHostConfiguration.ListenerLockPeriod` to 15 seconds to aid in rapid iterative development
+* sets `JobHostConfiguration.Singleton.ListenerLockPeriod` to 15 seconds to aid in rapid iterative development
