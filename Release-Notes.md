@@ -4,6 +4,7 @@ Below is a summary of the the main features/bug fixes in the most recent release
 
 * Move to latest Azure Storage SDK version 7.1.2
 * In general, moving to latest versions across all dependencies
+* Storage Emulator support. We've removed the checks that previously disabled this. 
 * Simplified programming model for WebJobs SDK Extension authors (see details [here](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Rule-based-Binding-Providers))
 * New strategy for BlobTrigger polling that decreases trigger delays
 * LOTs of **new trigger/binding extensions**. Many of these are in the [azure-webjobs-sdk-extensions](https://github.com/Azure/azure-webjobs-sdk-extensions) repo. See that repo for more details. The new extensions include:
@@ -12,7 +13,10 @@ Below is a summary of the the main features/bug fixes in the most recent release
   * **DocumentDB** binder
   * **NotificationHubs** binder
   * **MobileApps** binder
+* Expand `IBinder` scenarios by adding a new `Binder` type which can also be bound to. `Binder` provides additional APIs and functionality over `IBinder`
 * Make`StorageAccountAttribute`/`ServiceBusAccountAttribute` more flexible by supporting connection setting names that aren't prefixed with "AzureWebJobs" (which was the previous requirement)
+* Support for `rand-guid` binding parameter. E.g. you can now use the binding parameter in binding expressions like `[Blob("output/{rand-guid}")]`. The parameter will be automatically resolved to a new guid value.
+* Allow `JobHost.Call` argument dictionary to include binding data, in addition to parameter values
 * Lots of bug fixes
 
 ## v1.1.2
