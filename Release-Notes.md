@@ -6,6 +6,13 @@ Below is a summary of the the main features/bug fixes in the most recent release
 * In general, moving to latest versions across all dependencies
 * Simplified programming model for WebJobs SDK Extension authors (see details [here](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Rule-based-Binding-Providers))
 * New strategy for BlobTrigger polling that decreases trigger delays
+* LOTs of **new trigger/binding extensions**. Many of these are in the [azure-webjobs-sdk-extensions](https://github.com/Azure/azure-webjobs-sdk-extensions) repo. See that repo for more details. The new extensions include:
+  * **EventHubs** trigger/binder (see [documentation](https://github.com/Azure/azure-webjobs-sdk/wiki/EventHub-support))
+  * **ApiHubs** trigger/binder
+  * **DocumentDB** binder
+  * **NotificationHubs** binder
+  * **MobileApps** binder
+* Make`StorageAccountAttribute`/`ServiceBusAccountAttribute` more flexible by supporting connection setting names that aren't prefixed with "AzureWebJobs" (which was the previous requirement)
 * Lots of bug fixes
 
 ## v1.1.2
