@@ -4,6 +4,9 @@ Below is a summary of the the main features/bug fixes in the most recent release
 
 * Move to latest Azure Storage SDK version 7.1.2
 * In general, moving to latest versions across all dependencies
+* Simplified programming model for WebJobs SDK Extension authors (see details [here](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Rule-based-Binding-Providers))
+* New strategy for BlobTrigger polling that decreases trigger delays
+* Lots of bug fixes
 
 ## v1.1.2
 
