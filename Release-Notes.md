@@ -2,9 +2,9 @@ Below is a summary of the the main features/bug fixes in the most recent release
 
 ## v2.0.0-beta1
 
-* Move to latest Azure Storage SDK version 7.1.2
+* Move to **latest Azure Storage SDK** version 7.1.2
 * In general, moving to latest versions across all dependencies
-* Storage Emulator support. We've removed the checks that previously disabled this. 
+* **Storage Emulator support**. We've removed the checks that previously disabled this. 
 * Simplified programming model for WebJobs SDK Extension authors (see details [here](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Rule-based-Binding-Providers))
 * New strategy for BlobTrigger polling that decreases trigger delays
 * LOTs of **new trigger/binding extensions**. Many of these are in the [azure-webjobs-sdk-extensions](https://github.com/Azure/azure-webjobs-sdk-extensions) repo. See that repo for more details. The new extensions include:
