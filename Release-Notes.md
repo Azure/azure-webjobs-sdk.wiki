@@ -9,7 +9,8 @@ Below is a summary of the the main features/bug fixes in the most recent release
 * New strategy for BlobTrigger polling that decreases trigger delays
 * LOTs of **new trigger/binding extensions**. Many of these are in the [azure-webjobs-sdk-extensions](https://github.com/Azure/azure-webjobs-sdk-extensions) repo. See that repo for more details. The new extensions include:
   * **EventHubs** trigger/binder (see [documentation](https://github.com/Azure/azure-webjobs-sdk/wiki/EventHub-support))
-  * **ApiHubs** trigger/binder
+  * **ApiHubFile** trigger/binder
+  * **ApiHubTable** binder
   * **DocumentDB** binder
   * **NotificationHubs** binder
   * **MobileApps** binder
@@ -17,6 +18,9 @@ Below is a summary of the the main features/bug fixes in the most recent release
 * Make`StorageAccountAttribute`/`ServiceBusAccountAttribute` more flexible by supporting connection setting names that aren't prefixed with "AzureWebJobs" (which was the previous requirement)
 * Support for `rand-guid` binding parameter. E.g. you can now use the binding parameter in binding expressions like `[Blob("output/{rand-guid}")]`. The parameter will be automatically resolved to a new guid value.
 * Allow `JobHost.Call` argument dictionary to include binding data, in addition to parameter values
+* TimerTrigger Updates
+  * Moved schedule tracking from file storage to blob storage to deal with slot swap issues
+  * Adding `INameResolver` support to TimerTrigger. E.g. `[TimerTrigger("%MySchedule%")]`, where %MySchedule% will be auto resolved if there is a corresponding app setting by that name containing the schedule value.
 * Lots of bug fixes
 
 ## v1.1.2
