@@ -1,7 +1,9 @@
 Below is a summary of the the main features/bug fixes in the most recent releases.
 
 ## v2.0.0-beta1
-* Move to latest Azure Storage SDK version 7.0
+
+* Move to latest Azure Storage SDK version 7.1.2
+* In general, moving to latest versions across all dependencies
 
 ## v1.1.2
 
