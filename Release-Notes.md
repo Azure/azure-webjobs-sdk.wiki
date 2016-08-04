@@ -1,5 +1,8 @@
 Below is a summary of the the main features/bug fixes in the most recent releases.
 
+## v2.0.0-beta1
+* Move to latest Azure Storage SDK version 7.0
+
 ## v1.1.2
 
 * This release was a hotfix release. The only change in this release was to remove the Azure Storage SDK version cap we had in place. See [this issue](https://github.com/Azure/azure-webjobs-sdk/issues/700) for more details on that.
