@@ -1,4 +1,4 @@
-Below is a summary of the the main features/bug fixes in the most recent releases.
+Below is a summary of the the main features/bug fixes in the most recent releases. These release notes include changes made to the related Extensions packages of the [azure-webjobs-sdk-extensions](https://github.com/Azure/azure-webjobs-sdk-extensions) repo.
 
 ## v2.0.0-beta1
 
