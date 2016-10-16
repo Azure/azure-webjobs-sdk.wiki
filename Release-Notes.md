@@ -14,6 +14,7 @@ Below is a summary of the the main features/bug fixes in the most recent release
   * **DocumentDB** binder
   * **NotificationHubs** binder
   * **MobileApps** binder
+* Minor breaking changes to the `SendGrid` binding. To bind to a `SendGridMessage` you must now use an `out` parameter, e.g. `out SendGridMessage`. The `ref` keyword is also not supported anymore. To conditionally send a message, or to send multiple messages, bind to `IAsyncCollector<SendGridMessage>` or `ICollector<SendGridMessage>`.
 * Expand `IBinder` scenarios by adding a new `Binder` type which can also be bound to. `Binder` provides additional APIs and functionality over `IBinder`
 * Make`StorageAccountAttribute`/`ServiceBusAccountAttribute` more flexible by supporting connection setting names that aren't prefixed with "AzureWebJobs" (which was the previous requirement)
 * Support for `rand-guid` binding parameter. E.g. you can now use the binding parameter in binding expressions like `[Blob("output/{rand-guid}")]`. The parameter will be automatically resolved to a new guid value.
