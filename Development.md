@@ -19,3 +19,14 @@
   * `StorageAccount` - Set this to the storage account that you've configured the SDK to use
 * In the WebJobs solution, right click and "View in Browser"
 * Once the Dashboard page loads, click "Functions" to view recently executed functions, etc.
+
+## Running the dashboard as a private site extension 
+Follow similar instructions as here: https://github.com/Azure/azure-webjobs-sdk-script/wiki/Deploying-the-Functions-runtime-as-a-private-site-extension 
+
+1. on the command line, go to the src\AzureJobs.Directory 
+2. msbuild
+3. that will create a site extension folder containing the dashboard and .xdt. It will be at:  src\AzureJobs.Directory\bin\{version}\
+That directory will contain an applicationHost.xdt, global.asax, etc, plus the published site (bin, contents, scripts, views). 
+4. In Kudu, copy that site extension folder to your site at d:\home\SiteExtensions\AzureJobs. 
+5. Restart the scm site. 
+View your new dashboard at https://{site}.scm.azurewebsites.net/azurejobs
