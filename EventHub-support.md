@@ -83,6 +83,17 @@ void HandleBatch([EventHub("MyHub")] MyUserType[] events);
 
 WebJobs SDK will checkpoint the context after the batch is handled. 
 
+## Double-processing
+In theory, events can be processed more than once (similar to Azure Queue messages). This should not happen in "normal", low throughput scenarios. But this happens if PartitionContext.CheckpointContext() is not called. That in turn can happen if:
+
+1. The machine crashes before making the call. (An easy way to repro this would be an [EventHubTrigger] function who's body has a hard Terminate) call). 
+2. The machine can't make the network call to CheckpointContext(). Perhaps there's too much I/O and it's starving the machine from making the network call. Or perhaps there are other network or storage failures preventing the call. 
+3. The machine loses the EventProcessorHost lease on the partition. EventProcessHost maintains a lease on the partition, and the lease is continually renewed by a background thread. If the worker is too CPU straddled, perhaps the background thread fails to renew. 
+4. If the user function fails, it may get retried. 
+
+In general, if events are getting double processed, it may mean you need to scale up the number of workers. 
+
+
 # Sending Events
 Use the [Event] attribute to send messages out to an event hub. 
 
