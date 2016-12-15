@@ -6,6 +6,8 @@ The bindings live in the WebJobs service bus extension, as EventHubs are part of
 - EventProcessorHost for listening on messages
 - EventData as the "native" type for using a message. 
 
+This means that EventHubTrigger directly inherits behavior from EventProcessorHost around partitions, affinity, load balancing, scale, etc. 
+
 # Simple example
 Here's a basic example of bindings. Just as with [Queue] bindings, the bindings will automatically JSON-serialized user-type, Payload, to and from the native type, EventData. 
 SendEvents() will emit one message to the event hub. 
