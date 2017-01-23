@@ -61,7 +61,7 @@ public static void ServiceBusTriggerFunction([ServiceBusTrigger("myqueue")] User
 ```
 Using a concrete type is required when performing parameter binding. There are two ways for messages to be created to have them read as custom types:
 
-1. Creating a `BrokeredMessage` with a `Stream` that contains a JSON object and a `ContentType` of `application/json`: https://github.com/Azure/azure-webjobs-sdk/wiki/_new#creating-a-brokeredmessage-with-a-memorystream
+1. Creating a `BrokeredMessage` with a `Stream` that contains a JSON object and a `ContentType` of `application/json`: https://github.com/Azure/azure-webjobs-sdk/wiki/ServiceBus-Serialization-Scenarios#creating-a-brokeredmessage-with-a-memorystream
 2. Creating a `BrokeredMessage` with the `DataContractSerializer` and having a `ContentType` of anything other than `application/json`: `new BrokeredMessage(new MessageType())`
 
 Note that https://github.com/Azure/azure-webjobs-sdk/issues/979 was created to add a third option: `new BrokeredMessage("{'prop':'value'}") { ContentType = "application/json" }`
