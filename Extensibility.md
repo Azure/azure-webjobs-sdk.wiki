@@ -134,6 +134,19 @@ For example, the [Table] attribute supports binding to IAsyncCollector<ITableEnt
    var bindAsyncCollector = bindingFactory.BindToCollector<TableAttribute, ITableEntity>(builder)
 ```
 
+A single BindToCollector lights up multiple patterns:
+
+User Parameter Type | Becomes
+--- | --- 
+IAsyncCollector<T> x |  identity 
+ICollector<T> x | sync wrapper around IAsyncCollector<T>
+out T item | ICollector<T> collector; collector.Add(item) ;
+out T[] array | ICollector<T> collector; foreach(var item in array) collector.Add(item);
+
+This will also automatically apply converters registered with IConverterManager from the user's parameter type. 
+  
+
+
 ## BindToStream
 Todo: https://github.com/Azure/azure-webjobs-sdk/issues/1001 
 
