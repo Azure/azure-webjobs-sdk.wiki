@@ -11,8 +11,8 @@
   * `AzureWebJobsSecondaryStorage` - Set this to a secondary test storage account. The multi-account tests require this.
   * `AzureWebJobsDashboard` - Storage account that will be used for dashboard logging (can be same as above)
   * `AzureWebJobsServiceBus` - Set this to your Service Bus namespace connection string
-  * `AzureWebJobsTestHubConnection` - Create an EventHub named `webjobstesthub` and set this to the connection string for that hub with Mange rights
-  * `AzureWebJobsTestHubConnection2` - Create an EventHub named `webjobstesthub2` and set this to the connection string for that hub with Mange rights
+  * `AzureWebJobsTestHubConnection` - Create an EventHub named `webjobstesthub`, create a shared access policy for that hub named "Default" with Manage rights, and set this to that connection string
+  * `AzureWebJobsTestHubConnection2` - Create an EventHub named `webjobstesthub2`, create a shared access policy for that hub named "Default" with Manage rights, and set this to that connection string
 * Open Test Explorer to view and run tests (we use XUnit)
 
 # Running the Dashboard Locally
