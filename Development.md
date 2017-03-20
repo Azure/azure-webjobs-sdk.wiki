@@ -1,6 +1,6 @@
 # Environment requirements
 
-* VS 2015
+* VS 2017
 * Add a strong name skip verification entry to since the SDK assemblies are delay signed. To do this run **sn -Vr *,31bf3856ad364e35** from a Visual Studio administrator command prompt. See [Sn.exe documentation](https://msdn.microsoft.com/en-us/library/k5b5tt23(v=vs.110).aspx) for details.  Particularly the warning about **only enabling this during development**.
 
 # Building + Running Tests
@@ -11,6 +11,8 @@
   * `AzureWebJobsSecondaryStorage` - Set this to a secondary test storage account. The multi-account tests require this.
   * `AzureWebJobsDashboard` - Storage account that will be used for dashboard logging (can be same as above)
   * `AzureWebJobsServiceBus` - Set this to your Service Bus namespace connection string
+  * `AzureWebJobsTestHubConnection` - Create an EventHub named `webjobstesthub` and set this to the connection string for that hub with Mange rights
+  * `AzureWebJobsTestHubConnection2` - Create an EventHub named `webjobstesthub2` and set this to the connection string for that hub with Mange rights
 * Open Test Explorer to view and run tests (we use XUnit)
 
 # Running the Dashboard Locally
