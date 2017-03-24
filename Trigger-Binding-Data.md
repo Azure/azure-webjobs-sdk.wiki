@@ -50,6 +50,9 @@ For descriptions of these property values/types, see [CloudQueueMessage](https:/
 
 For descriptions of these property values/types, see [CloudBlob](https://msdn.microsoft.com/en-us/library/azure/microsoft.windowsazure.storage.blob.cloudblob.aspx) documentation.
 
+* BlobTrigger - the triggering blob path
+* TODO - we'll be adding more properties soon (https://github.com/Azure/azure-webjobs-sdk/issues/1083)
+
 ### ServiceBusTrigger
 
 ### EventHubTrigger
