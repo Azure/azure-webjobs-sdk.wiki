@@ -52,7 +52,7 @@ For descriptions of these property values/types, see [CloudQueueMessage](https:/
 
 For descriptions of these property values/types, see [CloudBlob](https://msdn.microsoft.com/en-us/library/azure/microsoft.windowsazure.storage.blob.cloudblob.aspx) documentation.
 
-* **BlobTrigger **- the triggering blob path
+* **BlobTrigger**- the triggering blob path
 * TODO - we'll be adding more properties soon (https://github.com/Azure/azure-webjobs-sdk/issues/1083)
 
 ### ServiceBusTrigger
@@ -76,10 +76,10 @@ For descriptions of these property values/types, see [BrokeredMessage](https://d
 
 For descriptions of these property values/types, see [EventData](https://docs.microsoft.com/en-us/dotnet/api/microsoft.servicebus.messaging.eventdata) documentation.
 
-* **PartitionContext **- the [PartitionContext](https://docs.microsoft.com/en-us/dotnet/api/microsoft.servicebus.messaging.partitioncontext) instance.
+* **PartitionContext**- the [PartitionContext](https://docs.microsoft.com/en-us/dotnet/api/microsoft.servicebus.messaging.partitioncontext) instance.
 * **PartitionKey**
 * **Offset**
-* **SequenceNumber **
+* **SequenceNumber**
 * **EnqueuedTimeUtc**
 * **Properties**
 * **SystemProperties**
