@@ -8,7 +8,7 @@ public static void ProcessMessage(
 }
 ```
 
-As another example, here is an EventHub function that binds to some of the [EventData](https://docs.microsoft.com/en-us/dotnet/api/microsoft.servicebus.messaging.eventdata) properties:
+As another example, here are two EventHub functions that bind to some of the [EventData](https://docs.microsoft.com/en-us/dotnet/api/microsoft.servicebus.messaging.eventdata) properties:
 
 ```csharp
 public static void ProcessEvent(
