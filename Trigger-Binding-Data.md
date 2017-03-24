@@ -30,7 +30,7 @@ public static void ProcessMultipleEvents(
 }
 ```
 
-Note that in the second example above, since EventHub trigger supports an array binding, metadata values are bound as **arrays**.
+In the second example above, when using the EventHub trigger array binding, metadata values are also bound as **arrays**.
 
 In addition to being able to bind to these values as explicit method parameters, you can also bind to these values in the binding expressions of other bindings.
 
