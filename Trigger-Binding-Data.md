@@ -32,6 +32,8 @@ public static void ProcessMultipleEvents(
 
 Note that in the second example above, since EventHub trigger supports an array binding, metadata values are bound as **arrays**.
 
+In addition to being able to bind to these values as explicit method parameters, you can also bind to these values in the binding expressions of other bindings.
+
 Following is a list of the binding metadata values for the various triggers. In the lists, the case insensitive name for the binding data is given (i.e. when binding as a parameter, you can case as `dequeueCount`).
 
 ### QueueTrigger
