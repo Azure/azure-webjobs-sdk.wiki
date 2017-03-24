@@ -29,3 +29,30 @@ public static void ProcessMultipleEvents(
     . . .
 }
 ```
+
+Note that in the second example above, since EventHub trigger supports an array binding, metadata values are bound as **arrays**.
+
+Following is a list of the binding metadata values for the various triggers. In the lists, the case insensitive name for the binding data is given (i.e. when binding as a parameter, you can case as `dequeueCount`).
+
+### QueueTrigger
+
+For descriptions of these property values/types, see [CloudQueueMessage](https://msdn.microsoft.com/library/azure/microsoft.windowsazure.storage.queue.cloudqueuemessage.aspx?f=255&mspperror=-2147217396#Anchor_3) documentation.
+
+* QueueTrigger
+* DequeueCount
+* ExpirationTime
+* Id
+* InsertionTime
+* NextVisibleTime
+* PopReceipt
+
+### BlobTrigger
+
+For descriptions of these property values/types, see [CloudBlob](https://msdn.microsoft.com/en-us/library/azure/microsoft.windowsazure.storage.blob.cloudblob.aspx) documentation.
+
+### ServiceBusTrigger
+
+### EventHubTrigger
+
+For descriptions of these property values/types, see [EventData](https://docs.microsoft.com/en-us/dotnet/api/microsoft.servicebus.messaging.eventdata) documentation.
+
