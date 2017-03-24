@@ -12,14 +12,18 @@ As another example, here is an EventHub function that binds to some of the [Even
 
 ```csharp
 public static void ProcessEvent(
-    [EventHubTrigger("myhub")] MyEvent evt, string partitionKey, DateTime enqueuedTimeUtc, 
-    IDictionary<string, object> properties, IDictionary<string, object> systemProperties)
+    [EventHubTrigger("myhub")] MyEvent evt, 
+    string partitionKey, DateTime enqueuedTimeUtc, 
+    IDictionary<string, object> properties,
+    IDictionary<string, object> systemProperties)
 {
     . . .
 }
 
-public static void ProcessMultipleEvents([EventHubTrigger("myhub")] MyEvent[] events,
-    string[] partitionKeyArray, DateTime[] enqueuedTimeUtcArray, IDictionary<string, object>[] propertiesArray,
+public static void ProcessMultipleEvents(
+    [EventHubTrigger("myhub")] MyEvent[] events,
+    string[] partitionKeyArray, DateTime[] enqueuedTimeUtcArray, 
+    IDictionary<string, object>[] propertiesArray,
     IDictionary<string, object>[] systemPropertiesArray)
 {
     . . .
