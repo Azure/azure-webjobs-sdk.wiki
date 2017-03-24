@@ -40,48 +40,48 @@ Following is a list of the binding metadata values for the various triggers. In 
 
 For descriptions of these property values/types, see [CloudQueueMessage](https://msdn.microsoft.com/library/azure/microsoft.windowsazure.storage.queue.cloudqueuemessage.aspx?f=255&mspperror=-2147217396#Anchor_3) documentation.
 
-* QueueTrigger - triggering message content if a valid string
-* DequeueCount
-* ExpirationTime
-* Id
-* InsertionTime
-* NextVisibleTime
-* PopReceipt
+* **QueueTrigger** - triggering message content if a valid string
+* **DequeueCount**
+* **ExpirationTime**
+* **Id**
+* **InsertionTime**
+* **NextVisibleTime**
+* **PopReceipt**
 
 ### BlobTrigger
 
 For descriptions of these property values/types, see [CloudBlob](https://msdn.microsoft.com/en-us/library/azure/microsoft.windowsazure.storage.blob.cloudblob.aspx) documentation.
 
-* BlobTrigger - the triggering blob path
+* **BlobTrigger **- the triggering blob path
 * TODO - we'll be adding more properties soon (https://github.com/Azure/azure-webjobs-sdk/issues/1083)
 
 ### ServiceBusTrigger
 
 For descriptions of these property values/types, see [BrokeredMessage](https://docs.microsoft.com/en-us/dotnet/api/microsoft.servicebus.messaging.brokeredmessage) documentation.
 
-* DeliveryCount
-* DeadLetterSource
-* ExpiresAtUtc
-* EnqueuedTimeUtc
-* MessageId
-* ContentType
-* ReplyTo
-* SequenceNumber
-* To
-* Label
-* CorrelationId
-* Properties
+* **DeliveryCount**
+* **DeadLetterSource**
+* **ExpiresAtUtc**
+* **EnqueuedTimeUtc**
+* **MessageId**
+* **ContentType**
+* **ReplyTo**
+* **SequenceNumber**
+* **To**
+* **Label**
+* **CorrelationId**
+* **Properties**
 
 ### EventHubTrigger
 
 For descriptions of these property values/types, see [EventData](https://docs.microsoft.com/en-us/dotnet/api/microsoft.servicebus.messaging.eventdata) documentation.
 
-* PartitionContext - the [PartitionContext](https://docs.microsoft.com/en-us/dotnet/api/microsoft.servicebus.messaging.partitioncontext) instance.
-* PartitionKey
-* Offset
-* SequenceNumber 
-* EnqueuedTimeUtc
-* Properties
-* SystemProperties
+* **PartitionContext **- the [PartitionContext](https://docs.microsoft.com/en-us/dotnet/api/microsoft.servicebus.messaging.partitioncontext) instance.
+* **PartitionKey**
+* **Offset**
+* **SequenceNumber **
+* **EnqueuedTimeUtc**
+* **Properties**
+* **SystemProperties**
 
 
