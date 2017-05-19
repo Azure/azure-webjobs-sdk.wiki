@@ -21,8 +21,6 @@ A WebJobs binding should both:
 - expose bindings to JObject and JArray so the binding is more consumable from non .NET languages that can't consume the .NET type system. 
 
 
- 
-
 
 # Define your attribute 
 
@@ -30,7 +28,24 @@ See https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Binding-Attribute
 
 Define an attribute.  See an example of [BlobAttribute] at https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs/BlobAttribute.cs 
 
-You can put a `[Autoresolve]` attribute on a property to make it automatically support:
+Your attribute must have a [Binding] attribute on it. 
+
+## AppSettings
+If the attribute refers to an Appsetting name and not the actual value, then you can place an [AppSetting] attribute on it. This is a common pattern for connection strings and secrets.
+
+```
+    public sealed class EventHubAttribute : Attribute, IConnectionProvider
+    {       
+        // Other properties ... 
+
+        [AppSetting]
+        public string Connection { get; set; }
+    }   
+```
+
+## AutoResolve
+
+You can put a `[AutoResolve]` attribute on a property to make it automatically support:
 
 - `%appsettting%` -these are resolved by an INameResolver at startup.  This provides configuration options (like switching between dev and test environments) and also a means to get secrets like connection strings. 
 - `{key}` values - these are resolved per-trigger instance with trigger data and thus can be runtime data.  
@@ -106,11 +121,9 @@ Here is an example of registering a basic input rule.
         // callback invoked by SDK to initialize the extension 
         public void Initialize(ExtensionConfigContext context)
         {
-            var bf = context.Config.BindingFactory;
-
-            var rule =  bf.BindToInput<ExcelTableAttribute, DataRectangle>(this);
-
-            context.RegisterBindingRules<ExcelTableAttribute>(rule);
+            var rule =  context.AddBindingRule<ExcelTableAttribute>();
+            IConverter<ExcelTableAttribute, DataRectangle> builder = this;
+            rule.BindToInput<DataRectangle>(builder);
         }
     }
 ```
@@ -131,7 +144,8 @@ Use this rule for binding to things that emit discrete output messages, like que
 
 For example, the [Table] attribute supports binding to IAsyncCollector<ITableEntity> via:
 ```
-   var bindAsyncCollector = bindingFactory.BindToCollector<TableAttribute, ITableEntity>(builder)
+   var rule = context.AddBindingRule<TableAttribute>();
+   rule.BindToCollector<ITableEntity>(builder);
 ```
 
 A single BindToCollector lights up multiple patterns:
@@ -159,9 +173,8 @@ Here's an example of registering a DataRectangle-->JArray converter for the Exce
 ```
         public void Initialize(ExtensionConfigContext context)
         {
-            var cm = context.Config.ConverterManager;
-
-            cm.AddConverter<DataRectangle, JArray, ExcelTableAttribute>(new JArrayConverter());
+            var rule = context.AddBindingRule<ExcelTableAttribute>();
+            rule.AddConverter<DataRectangle, JArray>(new JArrayConverter());
             ...
         }
 
@@ -253,7 +266,7 @@ You can also use OpenType with binding rules. For example, if you want to suppor
 
 Binding | Source
 --- | ---
-Table | https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs.Host/Tables/TableAttributeBindingProvider.cs
+Table | https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs.Host/Tables/TableExtension.cs
 Queue | https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs.Host/Queues/Bindings/QueueBindingProvider.cs
 EventHub | https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs.ServiceBus/EventHubs/EventHubConfiguration.cs
 
