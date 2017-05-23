@@ -7,7 +7,7 @@
 
 * Pull and build the source in VS (WebJobs.sln)
 * Set up the test storage account environment variables
-  * `AzureWebJobsStorage` - Set this to your test storage account
+  * `AzureWebJobsStorage` - Set this to your test storage account. If you don't have an Azure Storage account yet, create one.
   * `AzureWebJobsSecondaryStorage` - Set this to a secondary test storage account. The multi-account tests require this.
   * `AzureWebJobsDashboard` - Storage account that will be used for dashboard logging (can be same as above)
   * `AzureWebJobsServiceBus` - Set this to your Service Bus namespace connection string
