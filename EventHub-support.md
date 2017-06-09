@@ -71,16 +71,16 @@ Depending on your function signature, you can receive a batch of messages or a s
 
 Examples of bindings to receive one event:
 ```CSharp
-void HandleOne([EventHub("MyHub")] EventData event); // using the EventHub SDK's native message type
-void HandleOne([EventHub("MyHub")] string event); // as a string 
-void HandleOne([EventHub("MyHub")] MyUserType event); // as a poco, via JSON serialization
+void HandleOne([EventHubTrigger("MyHub")] EventData event); // using the EventHub SDK's native message type
+void HandleOne([EventHubTrigger("MyHub")] string event); // as a string 
+void HandleOne([EventHubTrigger("MyHub")] MyUserType event); // as a poco, via JSON serialization
 ```
 
 Or receiving a batch of events. This is important if you need to handle a high volume of events
 ```CSharp
-void HandleBatch([EventHub("MyHub")] EventData[] events); 
-void HandleBatch([EventHub("MyHub")] string[] events); 
-void HandleBatch([EventHub("MyHub")] MyUserType[] events); 
+void HandleBatch([EventHubTrigger("MyHub")] EventData[] events); 
+void HandleBatch([EventHubTrigger("MyHub")] string[] events); 
+void HandleBatch([EventHubTrigger("MyHub")] MyUserType[] events); 
 ```
 
 WebJobs SDK will checkpoint the context after the batch is handled. 
