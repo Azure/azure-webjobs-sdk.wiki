@@ -77,6 +77,9 @@ In the examples below, we'll use an "bind to excel table" example with this attr
     }
 ```
 
+## Validation 
+You can use the standard System.ComponentModel.DataAnnotations attributes on your attribute properties, such as [RegularExpressionAttribute](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations.regularexpressionattribute.aspx), to apply validation rules to your new attribute. The validation is run as early as possible. If there are no { } tokens, then validation is run at index time. If there are { } tokens, then validation is done at runtime after the [AutoResolve] substitution. 
+
 # Create an IExtensionConfigProvider instance
 
 An extension is an instance of IExtensionConfigProvider.  See https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Extension-Registration for details
