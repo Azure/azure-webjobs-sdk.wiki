@@ -7,7 +7,10 @@ The initialization pipeline is:
 6. **Query static services**. You can call `JobHost.GetService` to get services based on the configuration, such as a Metadata provider (For binding extensibility). This will trigger **static initialization** which means: 
 a) calling Initialize on all registered extensions. 
 b) creating the final set of services (like IDistributedLockManager). These services may take dependencies on user-registered services.  
-7. **Start the listeners**. call `JobHost.Start()`. This will also trigger "static initialization" (if it hasn't happened yet) and then **runtime initialization**.  This will do indexing, produce index-time errors, and start the listeners.  
+7. **Start the listeners**. call `JobHost.Start()`. This will also trigger "static initialization" (if it hasn't happened yet) and then **runtime initialization**.  This will 
+a) do indexing - which means it will use the ITypeLocator to get the types to index. 
+b) produce index-time errors, 
+c) start the listeners.  This means it can trigger functions, which means it will invoke IJobActivator per trigger. 
 8. **Stop the listener**. call `JobHost.Stop()`. This will stop the listeners. After Stop(), you can call Start() again to resume the listeners. 
 
 Note that 
