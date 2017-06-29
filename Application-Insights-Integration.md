@@ -30,7 +30,7 @@ if (!string.IsNullOrEmpty(instrumentationKey))
 
 When the host starts, you should see logs in the console from the specified Console Logger. You should also start to see data flowing to your Application Insights instance. Note that it can take several minutes for this data to be flushed and processed before it appears. 
 
-The experience that you'll get when using Application Insights with WebJobs is almost identical to the experience with Azure Functions. For more details, see the [Application Insights + Azure Functions experience overview](https://github.com/Azure/Azure-Functions/wiki/App-Insights-Early-Preview#application-insights--azure-functions-experience-overview) 
+The experience that you'll get when using Application Insights with WebJobs is almost identical to the experience with Azure Functions. For more details, see the [Application Insights + Azure Functions experience overview](http://aka.ms/func-ai) 
 
 # Filtering
 Every trace with an `ILogger` has an associated `Category`. Those categories can be filtered to any one of several [LogLevels](https://docs.microsoft.com/en-us/aspnet/core/api/microsoft.extensions.logging.loglevel). To make it easier to create a filter, WebJobs provides the `LogCategoryFilter` that can be passed into many of the existing `LoggerProviders` (including Application Insights and Console).
