@@ -8,7 +8,7 @@ The related repo [azure-webjobs-sdk-extensions](https://github.com/Azure/azure-w
 
 * [Azure App Service Web Apps forum](http://social.msdn.microsoft.com/Forums/azure/home?forum=windowsazurewebsitespreview)
 * [StackOverflow for the WebJobs SDK](http://stackoverflow.com/questions/tagged/azure-webjobssdk)
-* [StackOverflow for WebJobs](http://stackoverflow.com/questions/tagged/azure-webjobssdk)
+* [StackOverflow for WebJobs](http://stackoverflow.com/questions/tagged/azure-webjobs)
 * [Azure Web Apps User Voice site](http://feedback.azure.com/forums/169385-websites)
 
 # Documentation
