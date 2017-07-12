@@ -37,24 +37,22 @@ In addition to being able to bind to these values as explicit method parameters,
 Following is a list of the binding metadata values for the various triggers. In the lists, the case insensitive name for the binding data is given (i.e. when binding as a parameter, you can case as `dequeueCount`).
 
 ### Binding Expressions
-Properties with an [AutoResolve] attribute support binding expressions.  The expressions allow nested { } and %% pairs.  { } refers to the binding data. %% refers INameResolver which generally means an appsetting. 
+Properties with an `[AutoResolve]` attribute support binding expressions.  The expressions allow nested `{}` and `%%` pairs. `{}` refers to the binding data. `%%` refers `INameResolver` which generally means an application setting. 
 
-The following expression: 
+In the following expression: 
 ```
 foo-{a.b}-%c%
 ```
-{a.b} will get substituted by reading 'a' from binding data, and then deference property 'b'. 
-%c% will get substituted by reading appsetting 'c'. 
+`{a.b}` will get substituted by reading 'a' from binding data, and then deference property 'b'. 
+`%c%` will get substituted by reading application setting 'c'. 
 
-For example, if the binding data 'a' is a property { b= 12}, and  appsetting 'c' is xyz, then the expression above resolves to `foo-12-xyz`
+For example, if the binding data 'a' is a nested object `{ b : 12 }`, and application setting 'c' is `xyz`, then the expression above resolves to `foo-12-xyz`
 
-#### Builtin binding data
-By default, binding data includes a 'sys' object, which is defined https://github.com/Azure/azure-webjobs-sdk/blob/86cb51ff269bfcab802c061ae8131174f0848f5c/src/Microsoft.Azure.WebJobs.Host/Bindings/SystemBindingData.cs 
-That provides access to several properties:
+#### Built In System Binding Data
+By default, binding data includes a 'sys' object, which is defined [here](https://github.com/Azure/azure-webjobs-sdk/blob/86cb51ff269bfcab802c061ae8131174f0848f5c/src/Microsoft.Azure.WebJobs.Host/Bindings/SystemBindingData.cs). That provides access to several properties:
 1. MethodName  - resolves to the current method name. In C#, this is MethodInfo.Name, and not the classname.
 2. RandGuid - a new random guid. 
 3. UtcNow - resolves to DateTime.UtcNow. 
-
 
 
 ### QueueTrigger
