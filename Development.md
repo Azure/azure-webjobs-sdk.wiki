@@ -1,6 +1,6 @@
 # Environment requirements
 
-* VS 2017
+* VS 2017 (**NOTE:** For the 3.x version, `dev` branch, .NET Core 2.0 Preview 2 and Visual Studio 2017 15.3 preview is required)
 * Add a strong name skip verification entry to since the SDK assemblies are delay signed. To do this run `sn -Vr *,31bf3856ad364e35` from a Visual Studio administrator command prompt. See [Sn.exe documentation](https://msdn.microsoft.com/en-us/library/k5b5tt23(v=vs.110).aspx) for details.  Particularly the warning about **only enabling this during development**.
 
 # Building + Running Tests
