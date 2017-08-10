@@ -21,7 +21,7 @@ To author an extension, you must perform the following tasks:
 Bindings generally wrap an SDK provided by a service (e.g., Azure Storage, Event Hub, Dropbox, etc.). Here, we used the term *native SDK* to describe the SDK being wrapped. The SDK can then expose *native types*. For example, you can interact with Azure queue storage using the `WindowsAzure.Storage` nuget package, using native types such as `CloudQueueMessage`.
 
 An extension should provide the following:
-* Bindings that expose the SDK native types
+* Bindings that expose the SDK native types.
 * Bindings to BCL types (like System, byte[], stream) or POCOs. That way, customers can use the binding without having to directly use the native SDK.
 * Bindings to `JObject` and `JArray`. This enables the binding to be consumed from non-.NET languages, such as JavaScript and Powershell.
 
@@ -31,7 +31,7 @@ The WebJobs SDK does the following when it encounters a binding `[MyBinding]` on
 
 1. Look up an extension *MyExtension* that implements `IExtensionConfigProvider` and supports `MyBindingAttribute`.
 2. Apply the binding rule(s) that have been defined for *MyExtension*.
-3. Apply converters for types `T` 
+3. Apply converters for types `T`.
 
 ## 1. Define binding attributes()
 
@@ -48,7 +48,7 @@ For more information, see the wiki page [Binding Attributes](https://github.com/
 
 ### App Settings
 
-Bindings can support the use of app settings, which are specified by surrounding a value with % signs. This is so that secrets and connection strings can be managed using app settings, rather than configuration files. For more information on how this feature is used, see [Resolving app settings](https://docs.microsoft.com/en-us/azure/azure-functions/functions-triggers-bindings#resolving-app-settings).
+Bindings can support the use of app settings, which are specified by surrounding a value with % signs. This enables customers to manage secrets and connection strings using app settings rather than configuration files. For more information on how this feature is used, see [Resolving app settings](https://docs.microsoft.com/en-us/azure/azure-functions/functions-triggers-bindings#resolving-app-settings).
 
 Supporting app settings in your extension is quite easy: just apply the `[AppSetting]` attribute. 
 
