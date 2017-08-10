@@ -1,4 +1,4 @@
-This wiki describes how to define a custom binding extension for the WebJobs SDK. These same extensions can be used, without modification in Azure Functions. For convenience, this article mentions "WebJobs extensions," but these are also "Azure Functions extensions."
+This wiki describes how to define a custom binding extension for the WebJobs SDK. These same extensions can be used, without modification, in Azure Functions. For convenience, this article mentions "WebJobs extensions," but these are also "Azure Functions extensions."
 
 Bindings must be authored in .NET, but can be consumed from any supported language. For example, as long as there is a `JObject` or `JArray` conversion, a custom binding can be used from a JavaScript Azure Function.
 
@@ -15,7 +15,7 @@ Note that there is some [older documentation about the rule system]( https://git
 To author an extension, you must perform the following tasks:
 1. Declare an attribute, such as `[Blob]`. Attributes are how customers consume the binding. 
 2. Choose one or more binding *rules* to support.
-3. Add some converters to make the rules more expressive
+3. Add some converters to make the rules more expressive.
 
 ## Terms 
 Bindings generally wrap an SDK provided by a service (e.g., Azure Storage, Event Hub, Dropbox, etc.). Here, we used the term *native SDK* to describe the SDK being wrapped. The SDK can then expose *native types*. For example, you can interact with Azure queue storage using the `WindowsAzure.Storage` nuget package, using native types such as `CloudQueueMessage`.
