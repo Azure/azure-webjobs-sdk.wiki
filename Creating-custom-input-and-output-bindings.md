@@ -6,7 +6,7 @@ This wiki focuses on how to define custom input and output bindings. Custom trig
 
 For more information on how the binding process works, see the [wiki in the WebJobs SDK extensions repo](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki).
 
-Binding extensions can be written in a declarative, with the framework doing most of the heavy lifting. This is accomplished through binding *rules* and *converters*.
+Binding extensions are meant to be authored in a declarative fashion, with the framework doing most of the heavy lifting. This is accomplished through binding *rules* and *converters*.
 
 Note that there is some [older documentation about the rule system]( https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Rule-based-Binding-Providers), but it is not currently up to date.
 
