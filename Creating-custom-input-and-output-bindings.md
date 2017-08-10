@@ -70,8 +70,8 @@ Most bindings also support binding expressions. These are patterns that can be u
 
 Binding expressions are also easy to enable, just add the attribute `[AutoResolve]`. This provides the following features:
 
-    - `%appsettting%` support, which is resolved by an INameResolver at startup.
-    - `{key}` values. Since these are resolved per trigger, the values can be runtime data. 
+  - `%appsettting%` support, which is resolved by an INameResolver at startup.
+  - `{key}` values. Since these are resolved per trigger, the values can be runtime data. 
 
 For example, the `path` parameter of the `[Blob]` attribute supports auto-resolve. Customers can write code such as:
 
