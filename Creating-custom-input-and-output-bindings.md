@@ -33,7 +33,7 @@ The WebJobs SDK does the following when it encounters a binding `[MyBinding]` on
 2. Apply the binding rule(s) that have been defined for *MyExtension*.
 3. Apply converters for types `T`.
 
-## 1. Define binding attributes()
+## 1. Define binding attribute(s)
 
 A binding attribute is simply a .NET attribute with the `[Binding]` meta-attribute applied. For example, this is the definition of [`[BlobAttribute]`](https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs/BlobAttribute.cs#L57):
 
