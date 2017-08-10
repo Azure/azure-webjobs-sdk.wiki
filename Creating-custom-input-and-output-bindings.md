@@ -208,7 +208,7 @@ This also automatically applies any applicable converters that have been registe
 
 `BindToStream` is not yet implemented. See [Rule for BindToStream \#1001](https://github.com/Azure/azure-webjobs-sdk/issues/1001).
 
-### Add Converters
+### 3. Add Converters
 
 Suppose you use `BindToCollector` to support `IAsyncCollector<AlphaType>`. If you define a converter from  `AlphaType` to `BetaType`, the SDK also binds to `IAsyncCollector<BetaType>`. 
 
