@@ -1,288 +1,327 @@
+This wiki describes how to define a custom binding extension for the WebJobs SDK. These same extensions can be used, without modification in Azure Functions. For convenience, this article mentions "WebJobs extensions," but these are also "Azure Functions extensions."
 
-This describes writing binding extensions for WebJobs SDK. This focuses on non-triggering attributes. 
+Bindings must be authored in .NET, but can be consumed from any supported language. For example, as long as there is a `JObject` or `JArray` conversion, a custom binding can be used from a JavaScript Azure Function.
 
-See https://github.com/Azure/azure-webjobs-sdk-extensions/wiki for details on the binding process. 
+This wiki focuses on how to define custom input and output bindings. Custom triggers are not available for Azure Functions.
 
-[for reference, here is older documentation about the rule system which needs some updates: https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Rule-based-Binding-Providers  ] 
+For more information on how the binding process works, see the [wiki in the WebJobs SDK extensions repo](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki).
 
-The pattern for writing extension is:
-1. declare an attribute. 
-2. pick which "binding rules" are supported
-3. add some converters to make the rules more expressive
+Binding extensions can be written in a declarative, with the framework doing most of the heavy lifting. This is accomplished through binding *rules* and *converters*.
 
-The extensibility story takes a heavily declarative approach.  
+Note that there is some [older documentation about the rule system]( https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Rule-based-Binding-Providers), but it is not currently up to date.
 
-# Background 
-For each external service (like Azure Blobs, Event Hub, Dropbox, etc), the 'native sdk' refers to that resources specific SDK. This may then expose 'native types'. For example, Azure Queues has a native sdk in the WindowsAzure.Storage nuget package,  and exposes native types like `CloudQueueMessage`
+## Overview
 
-A WebJobs binding should both:
-- expose bindings to the native types to give the consumer full control 
-- expose bindings to BCL types (like System, byte[], stream) or POCOs so that the user can access the service without requiring the service's native sdk. 
-- expose bindings to JObject and JArray so the binding is more consumable from non .NET languages that can't consume the .NET type system. 
+To author an extension, you must perform the following tasks:
+1. Declare an attribute, such as `[Blob]`. Attributes are how customers consume the binding. 
+2. Choose one or more binding *rules* to support.
+3. Add some converters to make the rules more expressive
 
+## Terms 
+Bindings generally wrap an SDK provided by a service (e.g., Azure Storage, Event Hub, Dropbox, etc.). Here, we used the term *native SDK* to describe the SDK being wrapped. The SDK can then expose *native types*. For example, you can interact with Azure queue storage using the `WindowsAzure.Storage` nuget package, using native types such as `CloudQueueMessage`.
 
+An extension should provide the following:
+* Bindings that expose the SDK native types
+* Bindings to BCL types (like System, byte[], stream) or POCOs. That way, customers can use the binding without having to directly use the native SDK.
+* Bindings to `JObject` and `JArray`. This enables the binding to be consumed from non-.NET languages, such as JavaScript and Powershell.
 
-# Define your attribute 
+## The binding pipeline
 
-See https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Binding-Attributes  for details. 
+The WebJobs SDK does the following when it encounters a binding `[MyBinding]` on a type `T`:
 
-Define an attribute.  See an example of [BlobAttribute] at https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs/BlobAttribute.cs 
+1. Look up an extension *MyExtension* that implements `IExtensionConfigProvider` and supports `MyBindingAttribute`.
+2. Apply the binding rule(s) that have been defined for *MyExtension*.
+3. Apply converters for types `T` 
 
-Your attribute must have a [Binding] attribute on it. 
+## 1. Define binding attributes()
 
-## AppSettings
-If the attribute refers to an Appsetting name and not the actual value, then you can place an [AppSetting] attribute on it. This is a common pattern for connection strings and secrets.
+A binding attribute is simply a .NET attribute with the `[Binding]` meta-attribute applied. For example, this is the definition of [`[BlobAttribute]`](https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs/BlobAttribute.cs#L57):
 
+```csharp
+[AttributeUsage(AttributeTargets.Parameter | AttributeTargets.ReturnValue)]
+[ConnectionProvider(typeof(StorageAccountAttribute))]
+[Binding]
+public sealed class BlobAttribute : Attribute, IConnectionProvider
 ```
-    public sealed class EventHubAttribute : Attribute, IConnectionProvider
-    {       
-        // Other properties ... 
 
-        [AppSetting]
-        public string Connection { get; set; }
-    }   
+For more information, see the wiki page [Binding Attributes](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Binding-Attributes).
+
+### App Settings
+
+Bindings can support the use of app settings, which are specified by surrounding a value with % signs. This is so that secrets and connection strings can be managed using app settings, rather than configuration files. For more information on how this feature is used, see [Resolving app settings](https://docs.microsoft.com/en-us/azure/azure-functions/functions-triggers-bindings#resolving-app-settings).
+
+Supporting app settings in your extension is quite easy: just apply the `[AppSetting]` attribute. 
+
+For example, the Event Hub binding allows the `Connection` attribute to be an app setting:
+
+```csharp
+public sealed class EventHubAttribute : Attribute, IConnectionProvider
+{       
+    // Other properties ... 
+
+    [AppSetting]
+    public string Connection { get; set; }
+}   
 ```
 
-## AutoResolve
+### Binding expressions
 
-You can put a `[AutoResolve]` attribute on a property to make it automatically support:
+Most bindings also support binding expressions. These are patterns that can be used in other bindings or as method parameters. See [Binding expressions and patterns](https://docs.microsoft.com/en-us/azure/azure-functions/functions-triggers-bindings#binding-expressions-and-patterns).
 
-- `%appsettting%` -these are resolved by an INameResolver at startup.  This provides configuration options (like switching between dev and test environments) and also a means to get secrets like connection strings. 
-- `{key}` values - these are resolved per-trigger instance with trigger data and thus can be runtime data.  
+Binding expressions are also easy to enable, just add the attribute `[AutoResolve]`. This provides the following features:
 
-For example, Blob path supports autoresolve semantics, so you could use it like:
-```
+    - `%appsettting%` support, which is resolved by an INameResolver at startup.
+    - `{key}` values. Since these are resolved per trigger, the values can be runtime data. 
+
+For example, the `path` parameter of the `[Blob]` attribute supports auto-resolve. Customers can write code such as:
+
+```csharp
 class Payload { public string name {get;set; } }
 
-void Foo([QueueTrigger] Payload msg, [Blob("%container%/{name}")] TextReader reader)  {}
+void Foo([QueueTrigger] Payload msg, [Blob("%container%/{name}")] TextReader reader)  { ... }
 ```
 
-%container% is resolved at startup based on the appsettings. 
-`Foo` is triggered on a queue message, and the trigger provides a runtime value for `name` based on the queue payload. 
-The SDK will do the substitutions for your extension. If the `container` appsetting was `storagetest` and the queue received a message with name = 'bob', then the blob path would be invoked with 'storagetest/bob'
+Here, `%container%` is resolved at startup based on the app setting value. Since `Foo` is  triggered on a queue message, the trigger provides a runtime value for `name` based on the queue payload. So, if the `container` appsetting value is `storagetest` and the queue receives a message with `name = 'bob'`, then the blob path would be invoked with `'storagetest/bob'`.
 
-In the examples below, we'll use an "bind to excel table" example with this attribute:
+For example, here's the attribute definition for a Slack binding (see [SlackOutputBinding sample](https://github.com/lindydonna/SlackOutputBinding)).
+
+```csharp
+[AttributeUsage(AttributeTargets.Parameter | AttributeTargets.ReturnValue)]
+[Binding]
+public sealed class SlackAttribute : Attribute
+{
+    [AppSetting(Default = "SlackWebHookKeyName")]
+    public string WebHookUrl { get; set; }
+
+    [AutoResolve]
+    public string Text { get; set; }
+
+    [AutoResolve]
+    public string Username { get; set; }
+
+    [AutoResolve]
+    public string IconEmoji { get; set; }
+
+    [AutoResolve]
+    public string Channel { get; set; }
+}
 ```
-    public class ExcelTableAttribute : Attribute
+
+### Validation 
+You can use the standard `System.ComponentModel.DataAnnotations` attributes on the properties of your attribute to apply validation rules. For example, you might use [`[RegularExpressionAttribute]`](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations.regularexpressionattribute.aspx). 
+
+The SDK runs this validation as early as possible. If there are no "{ }" tokens, then validation is run at index time. If there are "{ }" tokens, then validation is done at runtime, after the `[AutoResolve]` substitution. 
+
+## 2. Create an IExtensionConfigProvider instance
+
+The extension itself is defined by implementing `IExtensionConfigProvider`. For more information on registering extensions, see [Extension Registration](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Extension-Registration).
+
+The key method is `void Initialize(ExtensionConfigContext context)`. 
+
+### Add Binding rules 
+
+Binding rules provide strong semantics and support several common patterns. An extension describes which rules it supports, and then the SDK picks the appropriate rule based on the target functions' signature. 
+
+The  rules are:
+    1. `BindToInput`. Bind to a specific object. 
+    2. `BindToCollector`. Bind to an `IAsyncCollector`. This is used in output bindings for sending discrete messages like Queues and EventHub.
+    3. `BindToStream`. Bind to stream based systems. This rule is useful for blob, file, DropBox, ftp, etc. This rule is not yet implemented (see https://github.com/Azure/azure-webjobs-sdk/issues/1001).
+
+Binding rules are exposed via helper methods on `JobHostConfiguration.BindingFactory`.
+The rules commonly refer to a builder object that implements an `IConverter<TAttribute, TObject>` interface. This object can be used to instantiate a core object based on an attribute.
+
+#### BindToInput rule
+Use this rule to bind to a single input type like `CloudTable`, `CloudQueue`, etc. For example:
+
+```csharp
+IConverter<TAttribute, TObject> builder = ...; // builder object to create a TObject instance
+bf.BindToInput<TAttribute, TObject>(builder);
+```
+
+Here, `TAttribute` is the type of the attribute to which this rule applies. `TType` is the type of the target parameter in the user's function signature. 
+
+Here is an example of registering a basic input rule. See [WebJobsExtensionSamples](https://github.com/Azure/WebJobsExtensionSamples). 
+
+```csharp
+public class SampleExtensions : IExtensionConfigProvider
+{
+    /// <summary>
+    /// This callback is invoked by the WebJobs framework before the host starts execution. 
+    /// It should add the binding rules and converters for our new <see cref="SampleAttribute"/> 
+    public void Initialize(ExtensionConfigContext context)
     {
-        public ExcelTableAttribute(string fileName, string tableName)
-        {
-            this.Filename = fileName;
-            this.TableName = tableName;
-        }
-        public string Filename { get; private set; }
+        context.AddConverter<SampleItem, string>(ConvertToString);
 
-        [AutoResolve]
-        public string TableName { get; private set; }
+        // Create an input rules for the Sample attribute.
+        var rule = context.AddBindingRule<SampleAttribute>();
+
+        rule.BindToInput<SampleItem>(BuildItemFromAttr);
     }
-```
 
-## Validation 
-You can use the standard System.ComponentModel.DataAnnotations attributes on your attribute properties, such as [RegularExpressionAttribute](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations.regularexpressionattribute.aspx), to apply validation rules to your new attribute. The validation is run as early as possible. If there are no { } tokens, then validation is run at index time. If there are { } tokens, then validation is done at runtime after the [AutoResolve] substitution. 
-
-# Create an IExtensionConfigProvider instance
-
-An extension is an instance of IExtensionConfigProvider.  See https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Extension-Registration for details
-
-The key part of this is implementing the `public void Initialize(ExtensionConfigContext context)` method. 
-
-#  Add Binding rules 
-
-Binding rules provide a few common patterns with strong semantics. 
-An extension describes which rules it supports, and then the SDK picks the appropriate rule based on the target functions' signature. 
-
-The common rules are:
-1. BindToInput - bind to a specific object. 
-2. BindToCollector - bind to an IAsyncCollector, useful for outputting discrete messages like Queues and EventHub, 
-2. BindToStream - bind to stream based systems. This is useful for blob, file, dropbox, ftp, etc.  (Not yet implemented see https://github.com/Azure/azure-webjobs-sdk/issues/1001 ) 
-
-Binding rules are exposed via helper methods on `JobHostConfiguration.BindingFactory`
-The rules commonly refer to a builder object that implements an IConverter<TAttribute, TObject> interface that can be used to instantiate a core object based on an attribute.
-
-## BindToInput 
-Use this rule to bind to a single input type like CloudTable,  CloudQueue, etc. 
-
-```
-    IConverter<TAttribute, TObject> builder = ...; // builder object to create a TObject instance
-    bf.BindToInput<TAttribute, TObject>(builder);
-```
-Where TAttribute is the attribute type this rule is for, and TType is the target parameter type in the user's function signature we're enabling. 
-
-Here is an example of registering a basic input rule. 
-```
-    public class ExcelBindingProvider : IExtensionConfigProvider,
-        IConverter<ExcelTableAttribute, DataRectangle> 
-    {    
-        //  converter object to instantiate the table 
-        public DataRectangle Convert(ExcelTableAttribute input)
+    private SampleItem BuildItemFromAttr(SampleAttribute attribute)
+    {
+        ... 
+        return new SampleItem
         {
-            // Call into Excel SDK to read the table.
-            var dt = Class1.GetTableContents(input.Filename, input.TableName);
-            return dt;
-        }
-
-        // callback invoked by SDK to initialize the extension 
-        public void Initialize(ExtensionConfigContext context)
-        {
-            var rule =  context.AddBindingRule<ExcelTableAttribute>();
-            IConverter<ExcelTableAttribute, DataRectangle> builder = this;
-            rule.BindToInput<DataRectangle>(builder);
-        }
-    }
+            Name = attribute.FileName,
+            Contents = contents
+        };
+    }    
+}
 ```
 
-Where DataRectangle is a native type representing the raw excel table contents (think String[][]). 
+A user function can use the binding as follows:
 
-And that can enable binding to a user function like this:
-```
-        public static void Direct(
-            [QueueTrigger] Payload msg,
-            [ExcelTable(@"c:\temp\test.xlsx", "{tableName}")] DataRectangle contents)
-        {
-        }
-```
-
-## BindToCollector
-Use this rule for binding to things that emit discrete output messages, like queues. 
-
-For example, the [Table] attribute supports binding to IAsyncCollector<ITableEntity> via:
-```
-   var rule = context.AddBindingRule<TableAttribute>();
-   rule.BindToCollector<ITableEntity>(builder);
+```csharp
+public void ReadSampleItem(
+    [Queue] string name, 
+    [Sample(FileName = "{name}")] SampleItem item,
+    TextWriter log)
+{
+    log.WriteLine($"{item.Name}:{item.Contents}");
+}
 ```
 
-A single BindToCollector lights up multiple patterns:
+#### BindToCollector rule
+Use this rule to support the output of discrete messages, such as a queue message.
+
+For example, the `[Table]` attribute supports binding to `IAsyncCollector<ITableEntity>`, which is accomplished as follows:
+
+```csharp
+var rule = context.AddBindingRule<TableAttribute>();
+rule.BindToCollector<ITableEntity>(builder);
+```
+
+A single `BindToCollector` rule enables multiple patterns:
 
 User Parameter Type | Becomes
 --- | --- 
-IAsyncCollector<T> x |  identity 
-ICollector<T> x | sync wrapper around IAsyncCollector<T>
-out T item | ICollector<T> collector; collector.Add(item) ;
-out T[] array | ICollector<T> collector; foreach(var item in array) collector.Add(item);
+`IAsyncCollector<T>` |  Identity 
+`ICollector<T>` | Sync wrapper around `IAsyncCollector<T>`
+`out T item` | `ICollector<T> collector; collector.Add(item);`
+`out T[] array` | `ICollector<T> collector; foreach(var item in array) collector.Add(item);` 
 
-This will also automatically apply converters registered with IConverterManager from the user's parameter type. 
+This also automatically applies any applicable converters that have been registered with `IConverterManager`.
   
 
+#### BindToStream
 
-## BindToStream
-Todo: https://github.com/Azure/azure-webjobs-sdk/issues/1001 
+`BindToStream` is not yet implemented. See [Rule for BindToStream \#1001](https://github.com/Azure/azure-webjobs-sdk/issues/1001).
 
+### Add Converters
 
-# Add Converters
+Suppose you use `BindToCollector` to support `IAsyncCollector<AlphaType>`. If you define a converter from  `AlphaType` to `BetaType`, the SDK also binds to `IAsyncCollector<BetaType>`. 
 
-Suppose you use BindToCollector to support IAsyncCollector<AlphaType>. You could then add a AlphaType-->BetaType converter, and the SDK can now also bind to an IAsyncCollector<AlphaType>. 
+Here's an example of defining a conversion from a string to `SampleItem`:
 
-Here's an example of registering a DataRectangle-->JArray converter for the ExcelTableAttribute
+```csharp
+public void Initialize(ExtensionConfigContext context)
+{
+    ...
+    context.AddConverter<SampleItem, string>(ConvertToString);
+    ...
+}
+
+private SampleItem ConvertToItem(string arg)
+{
+    var parts = arg.Split(':');
+    return new SampleItem
+    {
+            Name = parts[0],
+            Contents = parts[1]
+    };
+}
 ```
-        public void Initialize(ExtensionConfigContext context)
-        {
-            var rule = context.AddBindingRule<ExcelTableAttribute>();
-            rule.AddConverter<DataRectangle, JArray>(new JArrayConverter());
-            ...
-        }
 
-        class JArrayConverter : IConverter<DataRectangle, JArray>
-        {
-            public JArray Convert(DataRectangle input)
-            {
-                return input.ToJarray();
-            }
-        }
+Now a user function can use a `string` instead of `SampleItem`:
+
+```csharp
+public void Reader(
+    [QueueTrigger] string name,  // from trigger
+    [Sample(FileName = "{name}")] string contents)
+{
+    ...
+}
 ```
 
-This converter would now enable user functions to have a JArray type, like this:
-`
-            [ExcelTable(@"c:\temp\test.xlsx", "{x}")] JArray contents)
-`
-
-
-# Binding to generic types with OpenTypes
-Sometimes your binding doesn't know the parameter type in the user's function. 
-For example, [Table] supports binding to IQueryable<T> . This is accomplished via adding a `CloudTable --> IQueryable<T>` converter. 
-
-The SDK has a sentinel type, called `OpenType`, which can be a placeholder for a generic T.  This is because the Extenion's Initialize method is not generic and so can't directly refer to a T in its method body.  
+### Binding to generic types with OpenTypes
+To enable binding to a POCO, the SDK has a sentinel type, called `OpenType`. This is a placeholder for a generic type `T`. This type is required because the extensions `Initialize` is not generic and cannot directly refer to a type `T` in its implementation.  
 
 For example, you could register a generic DataRectangle-->T[] converter via:
-```
-cm.AddConverter<DataRectangle, OpenType[], ExcelTableAttribute>(typeof(PocoArrayBuilder<>));
+
+```csharp 
+cm.AddConverter<SampleItem, CustomType<OpenType>>(typeof(CustomConverter<>));
 ```
 
-Where the builder is generic. The SDK will pattern match and figure out T and instantiate the builder. 
-```
-        // Convert from a DataTable to a T[]
-        class PocoArrayBuilder<T> : IConverter<DataRectangle, T[]> 
-            where T :new()
+Here, the builder is generic. The SDK will determine the correct value for `T`:
+
+```csharp
+private class CustomConverter<T> : IConverter<SampleItem, CustomType<T>>
+{
+    public CustomType<T> Convert(SampleItem input)
+    {
+        // Do some custom logic to create a CustomType<>
+        var contents = input.Contents;
+        T obj = JsonConvert.DeserializeObject<T>(contents);
+        return new CustomType<T>
         {
-            public T[] Convert(DataRectangle input)
-            {
-                var array = input.ToJarray();
-                var final = array.ToObject<T[]>(); // uses T!
-                return final;
-            }
-        }
+            Name = input.Name,
+            Value = obj
+        };
+    }
+}
 ```
 
 
-This would now enable a user function signature like this:
+This enables the following user function:
+
+```csharp
+public class CustomType<T>
+{
+    public string Name { get; set; }
+    public T Value;
+}
+
+public void AnotherReader(
+    [Queue] string name, 
+    [Sample(Name = "{name}")] CustomType<int> item,
+    TextWriter log)
+{
+    log.WriteLine($"Via custom type {item.Name}:{item.Value}");
+}
 
 ```
-        // Arbitrary Poco, no special base class
-        public class MyPoco
-        {
-            public string Id { get; set; }
-            public string Name { get; set; }
-            public string Score { get; set; }
-        }
 
-        public static void Test(
-            [ExcelTable(@"c:\temp\test.xlsx", "Scores")] MyPoco[] contents)
-        { ... }
-```
+### Constraints on types. 
+`OpenType` is a base class with a method `IsMatch(Type t)`. In general, the SDK does pattern matching for to enable types like `OpenType[]` and `ISomeInterface<OpenType>`.  
 
-## Constraints on types. 
-OpenType is a base class with an IsMatch(Type t) method. In general, the SDK does pattern matching for to enable things like *OpenType*[] and ISomeInterface<*OpenType*>.  
-
-If you need constraints (like only match to types that have an "Id" property), you could derive from OpenType and override IsMatch to implement your constraint. 
+If you have additional constraints on the POCO definition (such as to require an "Id" property), create a subclass of `OpenType` and override `IsMatch` to implement the constraint. 
 
  
-## More details
+### More details
 
-See the tests for more examples of conversions:
-https://github.com/Azure/azure-webjobs-sdk/blob/dev/test/Microsoft.Azure.WebJobs.Host.UnitTests/ConverterManagerTests.cs
+See the `ConverterManagerTests` for more examples of conversions:
+https://github.com/Azure/azure-webjobs-sdk/blob/dev/test/Microsoft.Azure.WebJobs.Host.UnitTests/ConverterManagerTests.cs.
 
-## Extensibility 
+### Extending extensions 
 
-The converter manager is centralized and shared across extensions. That means that you can add extensions to an existing binding. For example, you could extend the _existing_ [Table] binding by adding a CloudTable --> MyCustomObject<T> converter. 
+The converter manager is centralized and shared across extensions. That means extensions can extend *other* extensions. For example, you could extend the _existing_ `[Table]` binding by adding a `CloudTable` to `MyCustomObject<T>` converter. 
 
-(Blob still needs to hook into this. See https://github.com/Azure/azure-webjobs-sdk/issues/995 ) 
+The blob binding is not yet extensible; see [Support Blob POCO bindings \#995](https://github.com/Azure/azure-webjobs-sdk/issues/995).
 
-## Implicit conversions 
+### Implicit conversions 
 
-The converter manager allows some implicit conversions.  For example, if TDest is assignable from TSrc, it will provide an implicit conversion.  
+The converter manager allows some implicit conversions.  For example, if `TDest` is assignable from `TSrc`, it provides an implicit conversion.  
 
+### OpenTypes and Rules 
 
-## OpenTypes and Rules 
-You can also use OpenType with binding rules. For example, if you want to support direct binding to generic parameters with an intermediate converter. 
+<!-- TODO: clarify this! -->
 
+You can also use `OpenType` with binding rules. For example, you may want to use an intermediate converter to support a direct binding to generic parameters.
 
-# Examples
+## Example built-in bindings
 
-Binding | Source
---- | ---
-Table | https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs.Host/Tables/TableExtension.cs
-Queue | https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs.Host/Queues/Bindings/QueueBindingProvider.cs
-EventHub | https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs.ServiceBus/EventHubs/EventHubConfiguration.cs
-
-
-
-# Working with Script
-
-To use WebJobs extensions in script, they should support bindings to JObject and JArray. The Script runtime can then marshal those types to other languages like Node and Python. 
-
-
-
-
-
-
-
+- [Table](https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs.Host/Tables/TableExtension.cs)
+- [Queue](https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs.Host/Queues/Bindings/QueueBindingProvider.cs)
+- [EventHub](https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs.ServiceBus/EventHubs/EventHubConfiguration.cs)
 
