@@ -245,7 +245,7 @@ public void Reader(
 ```
 
 ### Binding to generic types with OpenTypes
-To enable binding to a POCO, the SDK has a sentinel type, called `OpenType`. This is a placeholder for a generic type `T`. This type is required because the extensions `Initialize` is not generic and cannot directly refer to a type `T` in its implementation.  
+To enable binding to a POCO, the SDK has a sentinel type, called `OpenType`. This is a placeholder for a generic type `T`. This type is required because the extension's `Initialize` method is not generic and cannot directly refer to a type `T` in its implementation.  
 
 For example, you could register a generic `SampleItem` to `T` converter via:
 
