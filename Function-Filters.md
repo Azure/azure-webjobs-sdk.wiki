@@ -73,11 +73,23 @@ public class ErrorHandlerAttribute : FunctionExceptionFilterAttribute
         // custom error handling logic could be written here
         // (e.g. write a queue message, send a notification, etc.)
 
-        exceptionContext.Logger.LogError($"ErrorHandler called. Function '{exceptionContext.FunctionName}:{exceptionContext.FunctionInstanceId} failed.");
+        exceptionContext.Logger.LogError(
+            $"ErrorHandler called. Function '{exceptionContext.FunctionName}:{exceptionContext.FunctionInstanceId} failed.");
 
         return Task.CompletedTask;
     }
 }
 ```
+
+## Filter Types
+
+Currently we support the following filter types:
+
+* **Invocation Filters** - have both Executing/Executed methods that are called immediately before and immediately after the target job function is invoked.
+* **Exception Filters** - 
+
+
+
+## Behavior
 
  
