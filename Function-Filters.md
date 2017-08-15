@@ -86,8 +86,7 @@ public class ErrorHandlerAttribute : FunctionExceptionFilterAttribute
 Currently we support the following filter types:
 
 * **Invocation Filters** - have both Executing/Executed methods that are called immediately before and immediately after the target job function is invoked.
-* **Exception Filters** - 
-
+* **Exception Filters** - invoked whenever the target job function fails execution for any reason. Exception filters will be called for exceptions occurring at any stage in the execution pipeline, including input binding resolution, exceptions occurring in the target function (user code), output binding flush, etc.
 
 
 ## Behavior
