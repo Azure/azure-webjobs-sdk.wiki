@@ -1,6 +1,6 @@
 ## Overview
 
-Function Filters are a way for you to customize the WebJobs execution pipeline with your own logic. Filters are very similar in spirit to [ASP.NET Filters](https://docs.microsoft.com/en-us/aspnet/core/mvc/controllers/filters). They can be implemented as declarative attributes that can be applied to your job functions/classes.
+Function Filters provide a way to customize the WebJobs execution pipeline with your own logic. Filters are very similar in to [ASP.NET Filters](https://docs.microsoft.com/en-us/aspnet/core/mvc/controllers/filters). They can be implemented as declarative attributes that can be applied to your job functions/classes.
 
 Filters allow you to encapsulate common logic to be shared across many different functions. They also allow you to centralize logic for cross cutting concerns (e.g. validation, logging, error handling, etc.).
 
@@ -91,14 +91,14 @@ Currently we support the following filter types:
 
 In the future we might expand the set of filter types we support to allow customization of other stages of the execution pipeline.
 
-Filter attributes can be applied at the **class or method level**. When applied at the class level, the filter will be run for all job functions in the class. Filters can also be applied **globally** by adding filters to the JobHostConfiguration service collection, e.g.:
+Filter attributes can be applied at the **class** or **method** level. When applied at the class level, the filter will be run for all job functions in the class. Filters can also be applied **globally** by adding filters to the JobHostConfiguration service collection, e.g.:
 
 ```csharp
 var extensions = config.GetService<IExtensionRegistry>();
 extensions.RegisterExtension<IFunctionInvocationFilter>(myFilter);
 ```
 
-A job class can also implement a filter interface **directly**. To do so the class and function methods cannot be static. For example, here is a class implementing both the invocation and exception filter interfaces:
+A job class can also implement a filter interface **directly**. To do so the class and function methods cannot be static. For example, here is a class implementing both the Invocation and Exception filter interfaces:
 
 ```csharp
 public class Functions : IFunctionExceptionFilter, IFunctionInvocationFilter
@@ -131,7 +131,7 @@ public class Functions : IFunctionExceptionFilter, IFunctionInvocationFilter
 
 ## Behavior
 
-The execution order for filters is determined by the scope at which each filter is declared. The scopes (in order) are: Instance, Global, Class, Method.
+The execution order for filters is determined by the scope at which each filter is declared. The scopes (in order) are: **Instance, Global, Class, Method**.
 
 The execution model is "Russian Doll" - Instance filters surround Global filters which surround Class filters which surround Method filters. As a result of this nesting, for multiple filters with both "executing"/"executed" methods (like invocation filters) the "executing" portion of the filters runs in the reverse order.
 
