@@ -97,9 +97,9 @@ var extensions = config.GetService<IExtensionRegistry>();
 extensions.RegisterExtension<IFunctionInvocationFilter>(myFilter);
 ```
 
-A job class can also implement a filter interface directly. To do so the class and function methods cannot be static. For example, here is a class implementing both the invocation and exception filter interfaces:
+A job class can also implement a filter interface **directly**. To do so the class and function methods cannot be static. For example, here is a class implementing both the invocation and exception filter interfaces:
 
-```
+```csharp
 public class Functions : IFunctionExceptionFilter, IFunctionInvocationFilter
 {
     public void ProcessWorkItem(
