@@ -130,4 +130,10 @@ public class Functions : IFunctionExceptionFilter, IFunctionInvocationFilter
 
 ## Behavior
 
+The execution order for filters is determined by the scope at which each filter is declared. The scopes (in order) are: Instance, Global, Class, Method.
+
+The execution model is "Russian Doll" - Instance filters surround Global filters which surround Class filters which surround Method filters. As a result of this nesting, for multiple filters with both "executing"/"executed" methods (like invocation filters) the "executing" portion of the filters runs in the reverse order.
+
+
+
  
