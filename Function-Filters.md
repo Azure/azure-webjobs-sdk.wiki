@@ -88,6 +88,45 @@ Currently we support the following filter types:
 * **Invocation Filters** - have both Executing/Executed methods that are called immediately before and immediately after the target job function is invoked.
 * **Exception Filters** - invoked whenever the target job function fails execution for any reason. Exception filters will be called for exceptions occurring at any stage in the execution pipeline, including input binding resolution, exceptions occurring in the target function (user code), output binding flush, etc.
 
+In the future we might expand the set of filter types we support to allow customization of other stages of the execution pipeline.
+
+Filter attributes can be applied at the **class or method level**. When applied at the class level, the filter will be run for all job functions in the class. Filters can also be applied **globally** by adding filters to the JobHostConfiguration service collection, e.g.:
+
+```csharp
+var extensions = config.GetService<IExtensionRegistry>();
+extensions.RegisterExtension<IFunctionInvocationFilter>(myFilter);
+```
+
+A job class can also implement a filter interface directly. To do so the class and function methods cannot be static. For example, here is a class implementing both the invocation and exception filter interfaces:
+
+```
+public class Functions : IFunctionExceptionFilter, IFunctionInvocationFilter
+{
+    public void ProcessWorkItem(
+        [QueueTrigger("test")] WorkItem workItem)
+    {
+        Console.WriteLine($"Processed work item {workItem.ID}");
+    }
+
+    public Task OnExceptionAsync(FunctionExceptionContext exceptionContext, CancellationToken cancellationToken)
+    {
+        // TODO: your logic here
+        return Task.CompletedTask;
+    }
+
+    public Task OnExecutingAsync(FunctionExecutingContext executingContext, CancellationToken cancellationToken)
+    {
+        // TODO: your logic here
+        return Task.CompletedTask;
+    }
+
+    public Task OnExecutedAsync(FunctionExecutedContext executedContext, CancellationToken cancellationToken)
+    {
+        // TODO: your logic here
+        return Task.CompletedTask;
+    }
+}
+```
 
 ## Behavior
 
