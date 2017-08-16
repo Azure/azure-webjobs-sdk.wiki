@@ -74,7 +74,8 @@ public class ErrorHandlerAttribute : FunctionExceptionFilterAttribute
         // (e.g. write a queue message, send a notification, etc.)
 
         exceptionContext.Logger.LogError(
-            $"ErrorHandler called. Function '{exceptionContext.FunctionName}:{exceptionContext.FunctionInstanceId} failed.");
+            $"ErrorHandler called. Function '{exceptionContext.FunctionName}"+
+            ":{exceptionContext.FunctionInstanceId} failed.");
 
         return Task.CompletedTask;
     }
