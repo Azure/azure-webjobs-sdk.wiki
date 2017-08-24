@@ -11,9 +11,9 @@ Binding extensions are meant to be authored in a declarative fashion, with the f
 ## Overview
 
 To author an extension, you must perform the following tasks:
-1. Declare an attribute, such as `[Blob]`. Attributes are how customers consume the binding. 
-2. Choose one or more binding *rules* to support.
-3. Add some converters to make the rules more expressive.
+1. [Declare an attribute, such as `[Blob]`](#1-define-binding-attributes). Attributes are how customers consume the binding. 
+2. [Choose one or more binding *rules* to support](#2-define-binding-rules)
+3. [Add some converters to make the rules more expressive](#3-add-converters).
 
 ## Terms 
 Bindings generally wrap an SDK provided by a service (e.g., Azure Storage, Event Hub, Dropbox, etc.). Here, we used the term *native SDK* to describe the SDK being wrapped. The SDK can then expose *native types*. For example, you can interact with Azure queue storage using the `WindowsAzure.Storage` nuget package, using native types such as `CloudQueueMessage`.
