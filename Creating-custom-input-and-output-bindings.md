@@ -12,7 +12,7 @@ Binding extensions are meant to be authored in a declarative fashion, with the f
 
 To author an extension, you must perform the following tasks:
 1. [Declare an attribute, such as `[Blob]`](#1-define-binding-attributes). Attributes are how customers consume the binding. 
-2. [Choose one or more binding *rules* to support](#2-define-binding-rules)
+2. [Choose one or more binding *rules* to support](#2-define-binding-rules).
 3. [Add some converters to make the rules more expressive](#3-add-converters).
 
 ## Terms 
