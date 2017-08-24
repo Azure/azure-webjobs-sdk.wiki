@@ -23,6 +23,14 @@ An extension should provide the following:
 * Bindings to BCL types (like System, byte[], stream) or POCOs. That way, customers can use the binding without having to directly use the native SDK.
 * Bindings to `JObject` and `JArray`. This enables the binding to be consumed from non-.NET languages, such as JavaScript and Powershell.
 
+## Consuming a custom binding
+
+To use the binding in C#, simply add a reference to the project or assembly and use the binding via attributes. When you run locally or in Azure, the extension will be loaded. 
+
+For JavaScript, the process is currently more manual. Do the following:
+1. Copy the extension to an output folder such as "extensions". This can be done in a post-build step in the .csproj
+2. Add the app setting `AzureWebJobs_ExtensionsPath` to local.settings.json (or in Azure, in App Settings). Set the value to your "extension" folder from the previous step.
+
 ## The binding pipeline
 
 The WebJobs SDK does the following when it encounters a binding `[MyBinding]` on a type `T`:
