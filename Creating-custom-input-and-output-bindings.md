@@ -8,6 +8,13 @@ For more information on how the binding process works, see the [wiki in the WebJ
 
 Binding extensions are meant to be authored in a declarative fashion, with the framework doing most of the heavy lifting. This is accomplished through binding *rules* and *converters*.
 
+## Sample extensions
+
+For sample binding extensions, see:
+
+- [Simple binding](https://github.com/Azure/WebJobsExtensionSamples)
+- [Slack output binding sample](https://github.com/lindydonna/SlackOutputBinding)
+
 ## Overview
 
 To author an extension, you must perform the following tasks:
