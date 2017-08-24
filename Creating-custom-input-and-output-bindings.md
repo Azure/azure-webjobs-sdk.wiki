@@ -117,13 +117,11 @@ You can use the standard `System.ComponentModel.DataAnnotations` attributes on t
 
 The SDK runs this validation as early as possible. If there are no "{ }" tokens, then validation is run at index time. If there are "{ }" tokens, then validation is done at runtime, after the `[AutoResolve]` substitution. 
 
-## 2. Create an IExtensionConfigProvider instance
+## 2. Define binding rules
 
 The extension itself is defined by implementing `IExtensionConfigProvider`. For more information on registering extensions, see [Extension Registration](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Extension-Registration).
 
 The key method is `void Initialize(ExtensionConfigContext context)`. 
-
-### Add binding rules 
 
 Binding rules provide strong semantics and support several common patterns. An extension describes which rules it supports, and then the SDK picks the appropriate rule based on the target functions' signature. 
 
@@ -133,7 +131,7 @@ The rules are:
 2. `BindToCollector`. Bind to output via `IAsyncCollector`. This is used in output bindings for sending discrete messages like Queues and EventHub.
 3. `BindToStream`. Bind to stream based systems. This rule is useful for blob, file, DropBox, ftp, etc. This rule is not yet implemented (see https://github.com/Azure/azure-webjobs-sdk/issues/1001).
 
-#### BindToInput rule
+### BindToInput rule
 Use this rule to bind to a single input type like `CloudTable`, `CloudQueue`, etc. For example:
 
 ```csharp
@@ -186,7 +184,7 @@ public void ReadSampleItem(
 }
 ```
 
-#### BindToCollector rule
+### BindToCollector rule
 Use this rule to support the output of discrete messages, such as a queue message.
 
 For example, the `[Table]` attribute supports binding to `IAsyncCollector<ITableEntity>`, which is accomplished as follows:
@@ -208,11 +206,11 @@ User Parameter Type | Becomes
 This also automatically applies any applicable converters that have been registered with `IConverterManager`.
   
 
-#### BindToStream
+### BindToStream
 
 `BindToStream` is not yet implemented. See [Rule for BindToStream \#1001](https://github.com/Azure/azure-webjobs-sdk/issues/1001).
 
-### 3. Add Converters
+## 3. Add Converters
 
 Converters can be used for both `BindToInput` and `BindToCollector`.
 
