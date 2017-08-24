@@ -1,4 +1,4 @@
- wiki describes how to define a custom binding extension for the WebJobs SDK. These same extensions can be used, without modification, in Azure Functions. For convenience, this article mentions "WebJobs extensions," but these are also "Azure Functions extensions."
+This wiki describes how to define a custom binding extension for the WebJobs SDK. These same extensions can be used, without modification, in Azure Functions. For convenience, this article mentions "WebJobs extensions," but these are also "Azure Functions extensions."
 
 Bindings must be authored in .NET, but can be consumed from any supported language. For example, as long as there is a `JObject` or `JArray` conversion, a custom binding can be used from a JavaScript Azure Function.
 
@@ -33,20 +33,19 @@ The WebJobs SDK does the following when it encounters a binding `[MyBinding]` on
 
 ## 1. Define binding attribute(s)
 
-A binding attribute is simply a .NET attribute with the `[Binding]` meta-attribute applied. For example, this is the definition of [`[BlobAttribute]`](https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs/BlobAttribute.cs#L57):
+A binding attribute is simply a .NET attribute with the `[Binding]` meta-attribute applied. For example, this is the definition of [`DocumentDBAttribute`](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions.DocumentDB/DocumentDBAttribute.cs#L26):
 
 ```csharp
 [AttributeUsage(AttributeTargets.Parameter | AttributeTargets.ReturnValue)]
-[ConnectionProvider(typeof(StorageAccountAttribute))]
 [Binding]
-public sealed class BlobAttribute : Attribute, IConnectionProvider
+public sealed class DocumentDBAttribute : Attribute
 ```
 
 For more information, see the wiki page [Binding Attributes](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Binding-Attributes).
 
 ### App Settings
 
-Bindings can support the use of app settings, which are specified by surrounding a value with % signs. This enables customers to manage secrets and connection strings using app settings rather than configuration files. For more information on how this feature is used, see [Resolving app settings](https://docs.microsoft.com/en-us/azure/azure-functions/functions-triggers-bindings#resolving-app-settings).
+Bindings can support the use of app settings. This enables customers to manage secrets and connection strings using app settings rather than configuration files. For more information on how this feature is used, see [Resolving app settings](https://docs.microsoft.com/en-us/azure/azure-functions/functions-triggers-bindings#resolving-app-settings).
 
 Supporting app settings in your extension is quite easy: just apply the `[AppSetting]` attribute. 
 
@@ -68,7 +67,7 @@ Most bindings also support binding expressions. These are patterns that can be u
 
 Binding expressions are also easy to enable, just add the attribute `[AutoResolve]`. This provides the following features:
 
-  - `%appsettting%` support, which is resolved by an INameResolver at startup.
+  - AppSetting support (with % signs)
   - `{key}` values. Since these are resolved per trigger, the values can be runtime data. 
 
 For example, the `path` parameter of the `[Blob]` attribute supports auto-resolve. Customers can write code such as:
@@ -121,12 +120,9 @@ The key method is `void Initialize(ExtensionConfigContext context)`.
 Binding rules provide strong semantics and support several common patterns. An extension describes which rules it supports, and then the SDK picks the appropriate rule based on the target functions' signature. 
 
 The  rules are:
-    1. `BindToInput`. Bind to a specific object. 
-    2. `BindToCollector`. Bind to an `IAsyncCollector`. This is used in output bindings for sending discrete messages like Queues and EventHub.
+    1. `BindToInput`. Bind to input. 
+    2. `BindToCollector`. Bind to output via `IAsyncCollector`. This is used in output bindings for sending discrete messages like Queues and EventHub.
     3. `BindToStream`. Bind to stream based systems. This rule is useful for blob, file, DropBox, ftp, etc. This rule is not yet implemented (see https://github.com/Azure/azure-webjobs-sdk/issues/1001).
-
-Binding rules are exposed via helper methods on `JobHostConfiguration.BindingFactory`.
-The rules commonly refer to a builder object that implements an `IConverter<TAttribute, TObject>` interface. This object can be used to instantiate a core object based on an attribute.
 
 #### BindToInput rule
 Use this rule to bind to a single input type like `CloudTable`, `CloudQueue`, etc. For example:
@@ -135,8 +131,9 @@ Use this rule to bind to a single input type like `CloudTable`, `CloudQueue`, et
 IConverter<TAttribute, TObject> builder = ...; // builder object to create a TObject instance
 bf.BindToInput<TAttribute, TObject>(builder);
 ```
-
 Here, `TAttribute` is the type of the attribute to which this rule applies. `TType` is the type of the target parameter in the user's function signature. 
+
+The `IConverter` in the BindToInput rule is run per invocation. Your code should transform an attribute, with resolved values for [AppSetting] and [AutoResolve], into an input type.
 
 Here is an example of registering a basic input rule. See [WebJobsExtensionSamples](https://github.com/Azure/WebJobsExtensionSamples). 
 
@@ -208,9 +205,11 @@ This also automatically applies any applicable converters that have been registe
 
 ### 3. Add Converters
 
+Converters can be used for both `BindToInput` and `BindToCollector`.
+
 Suppose you use `BindToCollector` to support `IAsyncCollector<AlphaType>`. If you define a converter from  `AlphaType` to `BetaType`, the SDK also binds to `IAsyncCollector<BetaType>`. 
 
-Here's an example of defining a conversion from a string to `SampleItem`:
+Here's an example of defining a conversion from a string to `SampleItem` for an input binding:
 
 ```csharp
 public void Initialize(ExtensionConfigContext context)
