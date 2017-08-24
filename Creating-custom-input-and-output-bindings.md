@@ -115,15 +115,15 @@ The extension itself is defined by implementing `IExtensionConfigProvider`. For 
 
 The key method is `void Initialize(ExtensionConfigContext context)`. 
 
-### Add Binding rules 
+### Add binding rules 
 
 Binding rules provide strong semantics and support several common patterns. An extension describes which rules it supports, and then the SDK picks the appropriate rule based on the target functions' signature. 
 
-The  rules are:
+The rules are:
 
-    1. `BindToInput`. Bind to input. 
-    2. `BindToCollector`. Bind to output via `IAsyncCollector`. This is used in output bindings for sending discrete messages like Queues and EventHub.
-    3. `BindToStream`. Bind to stream based systems. This rule is useful for blob, file, DropBox, ftp, etc. This rule is not yet implemented (see https://github.com/Azure/azure-webjobs-sdk/issues/1001).
+1. `BindToInput`. Just what it says, bind to an input object.
+2. `BindToCollector`. Bind to output via `IAsyncCollector`. This is used in output bindings for sending discrete messages like Queues and EventHub.
+3. `BindToStream`. Bind to stream based systems. This rule is useful for blob, file, DropBox, ftp, etc. This rule is not yet implemented (see https://github.com/Azure/azure-webjobs-sdk/issues/1001).
 
 #### BindToInput rule
 Use this rule to bind to a single input type like `CloudTable`, `CloudQueue`, etc. For example:
