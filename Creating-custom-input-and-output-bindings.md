@@ -120,6 +120,7 @@ The key method is `void Initialize(ExtensionConfigContext context)`.
 Binding rules provide strong semantics and support several common patterns. An extension describes which rules it supports, and then the SDK picks the appropriate rule based on the target functions' signature. 
 
 The  rules are:
+
     1. `BindToInput`. Bind to input. 
     2. `BindToCollector`. Bind to output via `IAsyncCollector`. This is used in output bindings for sending discrete messages like Queues and EventHub.
     3. `BindToStream`. Bind to stream based systems. This rule is useful for blob, file, DropBox, ftp, etc. This rule is not yet implemented (see https://github.com/Azure/azure-webjobs-sdk/issues/1001).
