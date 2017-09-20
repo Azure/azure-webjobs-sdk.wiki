@@ -7,7 +7,7 @@ The related repo [azure-webjobs-sdk-extensions](https://github.com/Azure/azure-w
 # Documentation
 
 * [Azure WebJobs resources](https://github.com/Azure/azure-webjobs-sdk/wiki/Resources)
-* [Introduction to the WebJobs SDK](https://github.com/Azure/azure-webjobs-sdk/wiki/Introduction)
+* [What is the WebJobs SDK](https://github.com/Azure/azure-webjobs-sdk/wiki/Introduction)
 * [How to use Queues](https://github.com/Azure/azure-webjobs-sdk/wiki/Queues)
 * [How to use Blobs](https://github.com/Azure/azure-webjobs-sdk/wiki/Blobs)
 * [How to use Tables](https://github.com/Azure/azure-webjobs-sdk/wiki/Tables)
