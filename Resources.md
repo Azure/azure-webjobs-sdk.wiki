@@ -18,7 +18,7 @@ The WebJobs dashboard in the Azure portal provides powerful management capabilit
 * [How to use Azure queue storage with the WebJobs SDK](https://github.com/Azure/azure-webjobs-sdk/wiki/Queues)
 * [How to use Azure blob storage with the WebJobs SDK](https://github.com/Azure/azure-webjobs-sdk/wiki/Blobs)
 * [How to use Azure table storage with the WebJobs SDK](https://github.com/Azure/azure-webjobs-sdk/wiki/Tables)
-* [How to use Azure Service Bus with the WebJobs SDK](https://github.com/Azure/azure-webjobs-sdk/wiki/ServiceBus)
+* [How to use Azure Service Bus with the WebJobs SDK](https://github.com/Azure/azure-webjobs-sdk/wiki/Service-Bus)
 * [Azure WebJobs SDK Quick Reference (PDF download)](https://go.microsoft.com/fwlink/p/?linkid=845558)
 * [WebJobs settings documentation in GitHub](https://github.com/projectkudu/kudu/wiki/Web-jobs).
 * Videos
