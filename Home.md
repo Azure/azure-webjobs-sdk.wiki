@@ -4,22 +4,27 @@ The **Azure WebJobs SDK** is a framework that simplifies the task of writing bac
 
 The related repo [azure-webjobs-sdk-extensions](https://github.com/Azure/azure-webjobs-sdk-extensions) demonstrates the extensibility model of the SDK and contains many useful trigger/binder extensions (e.g. WebHooks, SendGrid, Timer/Cron, Files), as well as samples showing how to use/create SDK extensions.
 
+# Documentation
+
+* [Azure WebJobs resources](https://github.com/Azure/azure-webjobs-sdk/wiki/Resources)
+* [Introduction to the WebJobs SDK](https://github.com/Azure/azure-webjobs-sdk/wiki/Introduction)
+* [How to use Queues](https://github.com/Azure/azure-webjobs-sdk/wiki/Queues)
+* [How to use Blobs](https://github.com/Azure/azure-webjobs-sdk/wiki/Blobs)
+* [How to use Tables](https://github.com/Azure/azure-webjobs-sdk/wiki/Tables)
+* [How to use Service Bus](https://github.com/Azure/azure-webjobs-sdk/wiki/Service-Bus)
+* [Azure WebJobs APIs](https://github.com/projectkudu/kudu/wiki/WebJobs-API)
+* See also the other documents in the list of wiki pages.
+
+# Samples
+
+* Samples Repo: https://github.com/Azure/azure-webjobs-sdk-samples
+
 # Getting Help
 
 * [Azure App Service Web Apps forum](http://social.msdn.microsoft.com/Forums/azure/home?forum=windowsazurewebsitespreview)
 * [StackOverflow for the WebJobs SDK](http://stackoverflow.com/questions/tagged/azure-webjobssdk)
 * [StackOverflow for WebJobs](http://stackoverflow.com/questions/tagged/azure-webjobs)
 * [Azure Web Apps User Voice site](http://feedback.azure.com/forums/169385-websites)
-
-# Documentation
-
-* [Azure WebJobs resources](http://azure.microsoft.com/en-us/documentation/articles/websites-webjobs-resources/)
-* [Azure WebJobs APIs](https://github.com/projectkudu/kudu/wiki/WebJobs-API)
-* [Quick Reference Bindings PDF](http://go.microsoft.com/fwlink/?LinkID=524028&clcid=0x409)
-
-# Samples
-
-* Samples Repo: https://github.com/Azure/azure-webjobs-sdk-samples
 
 # Contributing
 
