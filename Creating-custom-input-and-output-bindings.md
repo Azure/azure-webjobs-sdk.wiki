@@ -8,6 +8,8 @@ For more information on how the binding process works, see the [wiki in the WebJ
 
 Binding extensions are meant to be authored in a declarative fashion, with the framework doing most of the heavy lifting. This is accomplished through binding *rules* and *converters*.
 
+To author a custom binding for Azure Functions, you must use the 2.0 runtime. See [Azure Functions 2.0 support](https://aka.ms/func-xplat).
+
 ## Sample extensions
 
 For sample binding extensions, see:
