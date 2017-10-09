@@ -1,3 +1,5 @@
+_Note: Application Insights is supported in package version 2.1.0-beta4 on nuget: [Microsoft.Azure.WebJobs.Logging.ApplicationInsights](https://www.nuget.org/packages/Microsoft.Azure.WebJobs.Logging.ApplicationInsights/2.1.0-beta4)_
+
 WebJobs projects can optionally configure a logger that will log all function results (individual and/or aggregated) and traces to Application Insights.
 
 This new logging pipeline uses the [Microsoft.Extensions.Logging](https://www.nuget.org/packages/Microsoft.Extensions.Logging) packages to allow registration of any number of LoggingProviders. WebJobs has a specific `ApplicationInsightsLoggingProvider` that you can register to enable this new functionality. For more general information on Microsoft.Extensnsions.Logging, see [Introduction to Logging in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging). 
