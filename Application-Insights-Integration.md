@@ -54,3 +54,21 @@ config.LoggerFactory = new LoggerFactory()
     .AddApplicationInsights(instrumentationKey, filter.Filter)
     .AddConsole(filter.Filter);
 ```
+
+# Flushing Application Insights Logs
+Application Insights telemetry is flushed periodically. Make sure to dispose of your created `LoggerFactory` after the host exits, which will explicitly flush the `TelemetryClient`.
+
+```csharp
+using (var loggerFactory = new LoggerFactory())
+{
+    // configure LoggerFactory
+
+    var config = new JobHostConfiguration();
+    config.LoggerFactory = loggerFactory;
+
+    var host = new JobHost(config);
+    host.RunAndBlock();
+}
+```
+
+Internally, the `TelemetryClient` created by WebJobs uses the `ServerTelemetryChannel`, which handles scenarios where the Application Insights endpoint is unavailable or throttling incoming requests. For more information, see: http://apmtips.com/blog/2015/09/03/more-telemetry-channels
