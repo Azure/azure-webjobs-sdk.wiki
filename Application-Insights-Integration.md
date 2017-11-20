@@ -72,3 +72,37 @@ using (var loggerFactory = new LoggerFactory())
 ```
 
 Internally, the `TelemetryClient` created by WebJobs uses the `ServerTelemetryChannel`, which handles scenarios where the Application Insights endpoint is unavailable or throttling incoming requests. For more information, see: http://apmtips.com/blog/2015/09/03/more-telemetry-channels
+
+# ITelemetryClientFactory
+The `TelemetryClient` used internally by WebJobs is created by a class that implements `ITelemetryClientFactory`. By default, this is the `DefaultTelemetryClientFactory`: https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs.Logging.ApplicationInsights/DefaultTelemetryClientFactory.cs.
+
+If you want to modify any part of the Application Insights pipeline, you can supply your own `ITelemetryClientFactory` and the host will use your class to construct a `TelemetryClient`. For example, this code overrides the `DefaultTelemetryClientFactory` to modify a property of the `ServerTelemetryChannel`:
+
+```csharp
+private class CustomTelemetryClientFactory : DefaultTelemetryClientFactory
+{
+    public CustomTelemetryClientFactory(string instrumentationKey, Func<string, LogLevel, bool> filter)
+        : base(instrumentationKey, new SamplingPercentageEstimatorSettings(), filter)
+    {
+    }
+
+    protected override ITelemetryChannel CreateTelemetryChannel()
+    {
+        ServerTelemetryChannel channel = new ServerTelemetryChannel();
+
+        // change the default from 30 seconds to 15 seconds
+        channel.MaxTelemetryBufferDelay = TimeSpan.FromSeconds(15);
+
+        return channel;
+    }
+}
+```
+
+Then you can create and use this factory when registering the `ApplicationInsightsLoggerProvider`:
+
+```csharp
+var clientFactory = new CustomTelemetryClientFactory(instrumentationKey, filter.Filter);
+
+config.LoggerFactory = new LoggerFactory()
+    .AddApplicationInsights(clientFactory);
+```
