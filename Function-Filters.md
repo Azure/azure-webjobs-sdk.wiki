@@ -1,3 +1,5 @@
+🚧 **This features is still in preview. Please be cautious using this in production applications.** 🚧
+
 ## Overview
 
 Function Filters provide a way to customize the WebJobs execution pipeline with your own logic. Filters are very similar in to [ASP.NET Filters](https://docs.microsoft.com/en-us/aspnet/core/mvc/controllers/filters). They can be implemented as declarative attributes that can be applied to your job functions/classes.
