@@ -1,4 +1,4 @@
-The various trigger bindings make many interesting trigger value metadata values available as part of the binding process. The [Azure WebJobs Cheat Sheet](https://github.com/azure-appservice-samples/webjobs-sdk-samples/blob/master/webjobs-sdk-quick-reference.pdf) describes some of this for the core Queue/Blob bindings. For example, this function is binding to the message `id` and `dequeueCount` properties:
+The various trigger bindings make many interesting trigger value metadata values available as part of the binding process. The [Azure WebJobs Cheat Sheet](https://go.microsoft.com/fwlink/p/?linkid=845558) describes some of this for the core Queue/Blob bindings. For example, this function is binding to the message `id` and `dequeueCount` properties:
 
 ```csharp
 public static void ProcessMessage(
