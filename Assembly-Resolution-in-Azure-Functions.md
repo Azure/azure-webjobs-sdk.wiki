@@ -112,12 +112,7 @@ We are working hard to ensure the .NET experience is significantly improved in t
 
 We appreciate all the assembly resolution and loading feedback we have received. A lot of what is described here is driven by what we've heard from you.
 
-Please don't hesitate to reach out with questions or feedback about the information shared here:
-
-- Twitter [@azurefunctions](https://twitter.com/azurefunctions)
-- Azure Functions Runtime [GitHub repo](https://www.github.com/azure/azure-functions-host)
-- [MSDN Forums](https://social.msdn.microsoft.com/Forums/azure/en-US/home?forum=AzureFunctions)
-- [Stack Overflow](https://stackoverflow.com/questions/tagged/azure-functions)
+Please don't hesitate to reach out with questions or feedback about the information shared here. To do so, we recommend using [this GitHub issue](https://github.com/Azure/azure-functions-host/issues/992), as it has a lot of information and additional context about the problems covered here.
 
 ## Frequently Asked Questions
 #### Why can't you just allow me to override the runtime assemblies and specify my own redirects?
