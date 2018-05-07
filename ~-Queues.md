@@ -1,5 +1,9 @@
-# How to use Azure queue storage with the WebJobs SDK
+> **NOTE: This page is no longer being updated, as it has been replaced by these articles on the docs.microsoft.com site:**
+> * [Get started with the WebJobs SDK](https://docs.microsoft.com/azure/app-service/webjobs-sdk-get-started)
+> * [How to use the WebJobs SDK for event-driven background processing](https://docs.microsoft.com/azure/app-service/webjobs-sdk-how-to)
+
 ## Overview
+
 This guide provides C# code samples that show how to use the Azure WebJobs SDK version 1.x with the Azure queue storage service.
 
 The guide assumes you know how to create a WebJob project in Visual Studio with connection strings that point to your storage account or to [multiple storage accounts](https://github.com/Azure/azure-webjobs-sdk/blob/master/test/Microsoft.Azure.WebJobs.Host.EndToEndTests/MultipleStorageAccountsEndToEndTests.cs).
