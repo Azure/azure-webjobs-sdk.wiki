@@ -6,14 +6,10 @@ The related repo [azure-webjobs-sdk-extensions](https://github.com/Azure/azure-w
 
 # Documentation
 
-* [Azure WebJobs resources](https://github.com/Azure/azure-webjobs-sdk/wiki/Resources)
-* [What is the WebJobs SDK](https://github.com/Azure/azure-webjobs-sdk/wiki/Introduction)
-* [How to use Queues](https://github.com/Azure/azure-webjobs-sdk/wiki/Queues)
-* [How to use Blobs](https://github.com/Azure/azure-webjobs-sdk/wiki/Blobs)
-* [How to use Tables](https://github.com/Azure/azure-webjobs-sdk/wiki/Tables)
-* [How to use Service Bus](https://github.com/Azure/azure-webjobs-sdk/wiki/Service-Bus)
-* [Azure WebJobs APIs](https://github.com/projectkudu/kudu/wiki/WebJobs-API)
-* See also the other documents in the list of wiki pages.
+* [Get started with the WebJobs SDK](https://docs.microsoft.com/azure/app-service/webjobs-sdk-get-started)
+* [How to use the WebJobs SDK for event-driven background processing](https://docs.microsoft.com/azure/app-service/webjobs-sdk-how-to)
+
+See also the documents in the list of wiki pages.
 
 # Samples
 
