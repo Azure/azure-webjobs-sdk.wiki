@@ -24,4 +24,4 @@ See also the other pages of this wiki.
 
 # Contributing
 
-Please see our [contributions page](https://github.com/Azure/azure-webjobs-sdk/blob/master/CONTRIBUTING.md)
+See the [contributions page](https://github.com/Azure/azure-webjobs-sdk/blob/master/CONTRIBUTING.md)
