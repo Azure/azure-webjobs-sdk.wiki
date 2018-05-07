@@ -1,4 +1,7 @@
-# How to use Azure blob storage with the WebJobs SDK
+> **NOTE: This page is no longer being updated, as it has been replaced by these articles on the docs.microsoft.com site:**
+> * [Get started with the WebJobs SDK](https://docs.microsoft.com/azure/app-service/webjobs-sdk-get-started)
+> * [How to use the WebJobs SDK for event-driven background processing](https://docs.microsoft.com/azure/app-service/webjobs-sdk-how-to)
+
 ## Overview
 This guide provides C# code samples that show how to trigger a process when an Azure blob is created or updated. The code samples use WebJobs SDK version 1.x.
 
