@@ -1,3 +1,5 @@
+> **NOTE: This page is superseded by documentation on the docs.microsoft.com site:** [How to use the WebJobs SDK - Singleton attribute](https://docs.microsoft.com/azure/app-service/webjobs-sdk-how-to#singleton-attribute)
+
 ## Overview
 
 The WebJobs SDK facilitates common **distributed locking** scenarios via its `SingletonAttribute`. You can simply apply `SingletonAttribute` to a job function to ensure that all invocations of that function will be **serialized**, even across scaled out instances. This is useful if your function needs to access other distributed resources or perform other operations that should not/cannot be performed concurrently.
