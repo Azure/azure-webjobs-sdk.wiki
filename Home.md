@@ -7,7 +7,7 @@ The related repo [azure-webjobs-sdk-extensions](https://github.com/Azure/azure-w
 # Documentation
 
 * [Get started with the WebJobs SDK](https://docs.microsoft.com/azure/app-service/webjobs-sdk-get-started)
-* [How to use the WebJobs SDK for event-driven background processing](https://docs.microsoft.com/azure/app-service/webjobs-sdk-how-to)
+* [How to use the WebJobs SDK](https://docs.microsoft.com/azure/app-service/webjobs-sdk-how-to)
 
 See also the other pages of this wiki.
 
