@@ -15,6 +15,8 @@ To author a custom binding for Azure Functions, you must use the 2.0 runtime. Se
 For sample binding extensions, see:
 
 - [Simple binding](https://github.com/Azure/WebJobsExtensionSamples)
+- [Durable Functions](https://github.com/Azure/azure-functions-durable-extension)
+- [Microsoft Graph](https://github.com/Azure/azure-functions-microsoftgraph-extension)
 - [Slack output binding sample](https://github.com/lindydonna/SlackOutputBinding)
 
 ## Overview
