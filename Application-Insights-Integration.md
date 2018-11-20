@@ -6,8 +6,8 @@ This new logging pipeline uses the [Microsoft.Extensions.Logging](https://www.nu
 
 The usage of Application Insights in WebJobs differs between WebJobs v2 and WebJobs v3. The individual explanations are:
 
-- [WebJobs Version 2.x](WebJobs-Version-2.x)
-- [WebJobs Version 3.x](WebJobs-Version-3.x)
+- [WebJobs Version 2.x](#WebJobs-Version-2.x)
+- [WebJobs Version 3.x](#WebJobs-Version-3.x)
 
 # WebJobs Version 2.x
 
