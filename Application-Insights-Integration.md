@@ -217,5 +217,4 @@ var builder = new HostBuilder()
           services.AddSingleton<ITelemetryInitializer, MyTelemetryInitializer>();
       })
       .UseConsoleLifetime();
-}
 ```
