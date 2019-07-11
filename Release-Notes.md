@@ -1,1 +1,0 @@
-Rease notes are captured for each release on the [releases tab](https://github.com/Azure/azure-webjobs-sdk/releases). These release notes include changes made to the related Extensions packages of the [azure-webjobs-sdk-extensions](https://github.com/Azure/azure-webjobs-sdk-extensions) repo.
