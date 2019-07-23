@@ -22,6 +22,15 @@ See also the other pages of this wiki.
 * [StackOverflow for WebJobs](http://stackoverflow.com/questions/tagged/azure-webjobs)
 * [Azure Web Apps User Voice site](http://feedback.azure.com/forums/169385-websites)
 
+# Latest builds
+To get the very latest prerelease builds of the SDK and related packages, you can pull from our [azure-appservice](http://myget.org/gallery/azure-appservice) feed.
+
+To set VS up for this you:
+* Open "Manage NuGet Packages" and click the "Settings" button
+* Add a new "package source" named "Azure App Service" with source "http://www.myget.org/F/azure-appservice/api/v2"
+* Click OK. You should now see "Azure App Service" in the list of available Online package sources.
+* Change the dropdown from "Stable Only" to "Include Prerelease"
+
 # Contributing
 
 See the [contributions page](https://github.com/Azure/azure-webjobs-sdk/blob/master/CONTRIBUTING.md)
