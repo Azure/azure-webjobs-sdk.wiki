@@ -141,7 +141,7 @@ The rules are:
 
 1. `BindToInput`. Just what it says, bind to an input object.
 2. `BindToCollector`. Bind to output via `IAsyncCollector`. This is used in output bindings for sending discrete messages like Queues and EventHub.
-3. `BindToStream`. Bind to stream based systems. This rule is useful for blob, file, DropBox, ftp, etc. This rule is not yet implemented (see https://github.com/Azure/azure-webjobs-sdk/issues/1001).
+3. `BindToStream`. Bind to stream based systems. This rule is useful for blob, file, DropBox, ftp, etc. 
 
 ### BindToInput rule
 Use this rule to bind to a single input type like `CloudTable`, `CloudQueue`, etc. For example:
@@ -220,7 +220,7 @@ This also automatically applies any applicable converters that have been registe
 
 ### BindToStream
 
-`BindToStream` is not yet implemented. See [Rule for BindToStream \#1001](https://github.com/Azure/azure-webjobs-sdk/issues/1001).
+Use this rule to support binding to a System.IO.Stream. For example this is used by the Azure Storage extension to allow user code to interact with a blob as a stream. The storage extension uses this rule [here](https://github.com/Azure/azure-webjobs-sdk/blob/6a6b0d0c3c03282f4be5752fb26f0aef1e154b9c/src/Microsoft.Azure.WebJobs.Extensions.Storage/Blobs/Config/BlobsExtensionConfigProvider.cs#L65)
 
 ## 3. Add Converters
 
